@@ -1,0 +1,24 @@
+{
+  "name": "acw-ajay-construction-works",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ACW — Ajay Construction Works: public website, private construction ERP and shared backend",
+  "workspaces": [
+    "backend",
+    "public-website",
+    "private-erp"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @acw/backend",
+    "dev:web": "npm run dev -w @acw/public-website",
+    "dev:erp": "npm run dev -w @acw/private-erp",
+    "build": "npm run build -w @acw/public-website && npm run build -w @acw/private-erp",
+    "test": "npm test -w @acw/backend",
+    "seed": "npm run seed -w @acw/backend",
+    "lint": "npm run lint --workspaces --if-present",
+    "docs": "node scripts/gen-api-docs.mjs && npm run docs:schema -w @acw/backend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
