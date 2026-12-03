@@ -16,7 +16,17 @@ import * as comms from '../controllers/comms.controller.js';
 import * as ins from '../controllers/insights.controller.js';
 
 const r = Router();
-const upload = (n = 10) => uploadMiddleware({ maxFiles: n });
+/** Multipart bodies: JSON-encoded array/object fields are decoded after multer. */
+const decodeJsonFields = (req, _res, next) => {
+  for (const [k, v] of Object.entries(req.body || {})) {
+    if (typeof v === 'string' && /^\s*[[{]/.test(v)) { try { req.body[k] = JSON.parse(v); } catch { /* keep raw */ } }
+  }
+  next();
+};
+const upload = (n = 10) => {
+  const m = uploadMiddleware({ maxFiles: n });
+  return { array: (field, max) => [m.array(field, max), decodeJsonFields], single: (field) => [m.single(field), decodeJsonFields] };
+};
 
 r.use('/auth', authRoutes);
 

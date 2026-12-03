@@ -18,7 +18,7 @@ export async function markOverdueInvoices(now = new Date()) {
     await notifyPermission('invoices:view', {
       type: 'overdue', title: `Invoice ${inv.number} is overdue`, priority: 'high',
       message: `${inv.customerSnapshot?.name || 'Customer'} · ${formatINR(inv.outstanding)} outstanding`,
-      link: `/billing/invoices/${inv._id}`, entityType: 'Invoice', entityId: inv._id, dedupeKey: `overdue:${inv._id}`,
+      link: `/invoices/${inv._id}`, entityType: 'Invoice', entityId: inv._id, dedupeKey: `overdue:${inv._id}`,
     });
   }
   return due.length;
@@ -33,7 +33,7 @@ export async function remindUpcoming(now = new Date()) {
     await notifyPermission('invoices:view', {
       type: 'invoice_due', title: `Invoice ${inv.number} due soon`,
       message: `${inv.customerSnapshot?.name || 'Customer'} · ${formatINR(inv.outstanding)} due ${new Date(inv.dueDate).toLocaleDateString('en-IN')}`,
-      link: `/billing/invoices/${inv._id}`, entityType: 'Invoice', entityId: inv._id, dedupeKey: `due:${inv._id}`,
+      link: `/invoices/${inv._id}`, entityType: 'Invoice', entityId: inv._id, dedupeKey: `due:${inv._id}`,
     });
   }
   const hours = settings.notifications?.siteVisitReminderHours ?? 24;

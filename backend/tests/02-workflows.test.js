@@ -301,6 +301,8 @@ describe('Workflow I — integrations without credentials are honest', () => {
     const d = (await o.get('/api/v1/dashboard')).body.data;
     assert.ok(d.finance.outstanding > 0);
     assert.equal(d.projects.total, 1);
+    assert.equal(typeof d.approvals.completions, 'number');
+    assert.ok(d.approvals.completions >= 1, 'stage completion request from Workflow H is pending');
     const pf = (await o.get('/api/v1/reports/project-financials')).body.data;
     assert.equal(pf[0].billed > 0, true);
     const backup = await o.post('/api/v1/backups');
