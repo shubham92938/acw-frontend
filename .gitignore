@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+build/
+coverage/
+.vite/
+
+# Environment & secrets — never commit; see */.env.example
+.env
+.env.*
+!.env.example
+
+# Design references (downloaded from Google Drive for analysis; not source)
+.design-reference/
+google_drive/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+npm-debug.log*
