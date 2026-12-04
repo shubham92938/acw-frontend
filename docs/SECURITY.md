@@ -48,7 +48,7 @@
 - `NODE_ENV=production`, `COOKIE_SECURE=true`, strong random `JWT_ACCESS_SECRET` (≥ 48 bytes), HTTPS everywhere, correct `CORS_ORIGINS`.
 - MongoDB replica set with auth and TLS; least-privilege DB user; automated backups.
 - Private S3/R2 bucket (no public ACLs), versioning enabled.
-- `USE_DEV_DB_SHIM` is ignored in production; never deploy `backend/.dev-data`.
+- `USE_DEV_DB_SHIM` is ignored in production; never deploy the backend's `.dev-data/`.
 - Keep dependencies updated (`npm audit`), rotate secrets if exposed.
 
 ## Reporting

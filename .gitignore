@@ -12,11 +12,6 @@ coverage/
 .env.*
 !.env.example
 
-# Local data
-backend/.dev-data/
-backend/uploads/*
-!backend/uploads/.gitkeep
-
 # Design references (downloaded from Google Drive for analysis; not source)
 .design-reference/
 google_drive/

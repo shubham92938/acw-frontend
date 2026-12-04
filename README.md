@@ -1,27 +1,25 @@
 # ACW — Ajay Construction Works
 
-Public website, private construction ERP and shared backend in one repository.
+Frontends for ACW: the public website and the private construction ERP. The REST API lives in a separate repository, **[Acw-Backend-](https://github.com/shubham92938/Acw-Backend-)**.
 
 | Folder | What it is |
 |---|---|
 | [`public-website/`](public-website) | Marketing website — services, portfolio, house designs, materials catalogue, contact and quote forms (React + Vite) |
 | [`private-erp/`](private-erp) | Staff-only construction ERP — projects, designs, materials, site operations, billing, payments, reports (React + Vite) |
-| [`backend/`](backend) | Shared REST API — Express 5 + MongoDB/Mongoose, cookie-based auth, RBAC |
-| [`docs/`](docs) | Overview, requirements, API, schema, security, deployment, progress |
+| [`docs/`](docs) | Overview, requirements, UI mapping, security, deployment, progress. API and database docs are in the [backend repo](https://github.com/shubham92938/Acw-Backend-/tree/main/docs). |
 
 ## Quick start
 
+Start the API first. Follow the [backend README](https://github.com/shubham92938/Acw-Backend-#quick-start); it serves `http://localhost:4000/api/v1`. Then:
+
 ```bash
 npm install
-cp backend/.env.example backend/.env    # set JWT_ACCESS_SECRET, OWNER_EMAIL, OWNER_PASSWORD, MONGODB_URI
-npm run seed
-npm run dev:api     # API      → http://localhost:4000/api/v1
 npm run dev:web     # Website  → http://localhost:5173
 npm run dev:erp     # ERP      → http://localhost:5174
-npm test            # backend integration tests
+npm run build       # production builds of both apps
 ```
 
-No MongoDB locally? Set `USE_DEV_DB_SHIM=true` and leave `MONGODB_URI` empty to use the **development-only** in-memory shim. Production requires a MongoDB replica set (transactions).
+Both dev servers proxy `/api` to `VITE_API_PROXY` (default `http://localhost:4000`), so the browser only calls relative URLs and cookies stay first-party.
 
 See [`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md) and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
