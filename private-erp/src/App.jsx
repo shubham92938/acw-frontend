@@ -25,7 +25,7 @@ const toRoute = (r) => ({
   path: r.path,
   index: r.index,
   handle: r.crumb ? { crumb: r.crumb } : undefined,
-  element: r.element || (r.pending ? <ModulePending title={r.pending} /> : (r.perms ? guard(r.perms, <Outlet />) : <Outlet />)),
+  element: r.element ? (r.perms?.length ? guard(r.perms, r.element) : r.element) : r.pending ? <ModulePending title={r.pending} /> : (r.perms?.length ? guard(r.perms, <Outlet />) : <Outlet />),
   children: r.children?.map(toRoute),
 });
 

@@ -137,9 +137,9 @@ export default function Dashboard() {
               </ul>
             ) : <EmptyState compact icon={Inbox} title="No new enquiries" description="Quote requests from the website will appear here instantly." />}
           </Card>
-        ) : (
+        ) : f ? (
           <Card><CardHeader title="My tasks" /><TaskList tasks={d.myTasks} /></Card>
-        )}
+        ) : null}
       </div>
 
       {f && (f.overdueInvoices.length > 0 || f.dueSoon.length > 0) && (
@@ -153,7 +153,7 @@ export default function Dashboard() {
         <CardHeader title="Recent activity" />
         {d.recentActivity.length ? (
           <ul className="divide-y divide-line">
-            {d.recentActivity.map((a) => <li key={a._id} className="flex gap-3 px-5 py-3 text-sm"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" /><span className="min-w-0 flex-1"><strong className="font-semibold">{a.actorName || 'System'}</strong> <span className="text-charcoal/80">{a.summary}</span></span><span className="shrink-0 text-xs text-muted">{ago(a.createdAt)}</span></li>)}
+            {d.recentActivity.map((a) => <li key={a._id} className="flex gap-3 px-5 py-3 text-sm"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" /><span className="min-w-0 flex-1">{a.actorName && a.summary?.startsWith(a.actorName) ? <span className="text-charcoal/80"><strong className="font-semibold text-charcoal">{a.actorName}</strong>{a.summary.slice(a.actorName.length)}</span> : <><strong className="font-semibold">{a.actorName || 'System'}</strong> <span className="text-charcoal/80">{a.summary}</span></>}</span><span className="shrink-0 text-xs text-muted">{ago(a.createdAt)}</span></li>)}
           </ul>
         ) : <EmptyState compact title="No activity yet" />}
       </Card>

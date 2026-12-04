@@ -39,7 +39,10 @@ export function DataTable({ columns, data, isLoading, error, onRetry, onRowClick
               <tr key={`sk${i}`}>{columns.map((c) => <td key={c.id} className="px-4 py-3.5"><Skeleton className="h-4 w-3/4" /></td>)}</tr>
             ))}
             {!isLoading && rows.map((row) => (
-              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row.original) : undefined} className={cn('transition-colors', onRowClick && 'cursor-pointer hover:bg-canvas/70')}>
+              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row.original) : undefined}
+                tabIndex={onRowClick ? 0 : undefined}
+                onKeyDown={onRowClick ? (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); onRowClick(row.original); } } : undefined}
+                className={cn('transition-colors', onRowClick && 'cursor-pointer hover:bg-canvas/70 focus-visible:bg-soft/50 focus-visible:outline-none')}>
                 {row.getAllCells().map((cell) => (
                   <td key={cell.id} className={cn('px-4 align-middle', dense ? 'py-2.5' : 'py-3.5', cell.column.columnDef.meta?.className)}>
                     <table.FlexRender cell={cell} />

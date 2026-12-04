@@ -257,6 +257,16 @@ describe('Workflow H — permissions enforced on the server', () => {
     const pr = await s.get(`/api/v1/projects/${projectId}`);
     assert.equal(pr.status, 200);
     assert.equal(pr.body.data.financials, null, 'no financial data for supervisor');
+    assert.equal(pr.body.data.budget, undefined, 'project budget hidden from supervisor');
+    assert.equal((await s.get('/api/v1/projects')).body.data[0].budget, undefined);
+    const cust = await s.get(`/api/v1/customers/${pr.body.data.customer._id}`);
+    if (cust.status === 200) {
+      assert.equal(cust.body.data.financials, null, 'customer financials hidden from supervisor');
+      assert.equal(cust.body.data.estimates, null);
+      assert.ok(cust.body.data.projects.every((x) => x.budget === undefined));
+    }
+    const ownerCust = await o.get(`/api/v1/customers/${pr.body.data.customer._id}`).expect(200);
+    assert.equal(typeof ownerCust.body.data.financials.outstanding, 'number', 'owner still sees customer financials');
     const dpr = await s.post('/api/v1/site/reports').field('project', projectId).field('date', '2026-12-03').field('workCompleted', 'Shuttering for plinth beam');
     assert.equal(dpr.status, 201);
     assert.equal((await s.post(`/api/v1/site/reports/${dpr.body.data._id}/review`).send({ action: 'approve' })).status, 403);

@@ -2,6 +2,11 @@ import { lazy } from 'react';
 
 const EnquiriesList = lazy(() => import('@/features/enquiries/EnquiriesList'));
 const EnquiryDetail = lazy(() => import('@/features/enquiries/EnquiryDetail'));
+const CustomersList = lazy(() => import('@/features/customers/CustomersList'));
+const CustomerDetail = lazy(() => import('@/features/customers/CustomerDetail'));
+const ProjectsList = lazy(() => import('@/features/projects/ProjectsList'));
+const ProjectDetail = lazy(() => import('@/features/projects/ProjectDetail'));
+const ProjectForm = lazy(() => import('@/features/projects/ProjectForm'));
 
 /**
  * ERP route table. `perms`: any-of permissions required (re-checked by the API).
@@ -13,8 +18,16 @@ export const ROUTES = [
     { index: true, element: <EnquiriesList /> },
     { path: ':id', crumb: 'Enquiry', element: <EnquiryDetail /> },
   ] },
-  { path: 'customers', crumb: 'Customers', perms: ['customers:view'], pending: 'Customers' },
-  { path: 'projects', crumb: 'Projects', perms: ['projects:view'], pending: 'Projects' },
+  { path: 'customers', crumb: 'Customers', perms: ['customers:view'], children: [
+    { index: true, element: <CustomersList /> },
+    { path: ':id', crumb: 'Customer', element: <CustomerDetail /> },
+  ] },
+  { path: 'projects', crumb: 'Projects', perms: ['projects:view'], children: [
+    { index: true, element: <ProjectsList /> },
+    { path: 'new', crumb: 'New project', perms: ['projects:create'], element: <ProjectForm /> },
+    { path: ':id/edit', crumb: 'Edit', perms: ['projects:edit'], element: <ProjectForm /> },
+    { path: ':id/:tab?', crumb: 'Project', element: <ProjectDetail /> },
+  ] },
   { path: 'designs', crumb: 'House Design & Plans', perms: ['designs:view'], pending: 'House Design & Plans' },
   { path: 'materials', crumb: 'Materials', perms: ['materials:view', 'materialPlans:view', 'materialSupplies:view'], pending: 'Materials' },
   { path: 'site', crumb: 'Site Management', perms: ['siteOps:view', 'labour:view'], pending: 'Site Management' },

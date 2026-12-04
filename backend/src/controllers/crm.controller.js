@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import mongoose from 'mongoose';
 import { CUSTOMER_SOURCES, CUSTOMER_STATUSES, ENQUIRY_STATUSES, ENQUIRY_SOURCES, PROJECT_TYPES } from '../constants/enums.js';
+import { hasPermission } from '../constants/permissions.js';
 import { CommunicationLog, Customer, Enquiry, Estimate, FileMetadata, Invoice, Payment, Project, User } from '../models/index.js';
 import { withTransaction } from '../config/db.js';
 import { audit, generateNumber, logActivity, notifyUsers, prefixFor, scopeFilter, getProjectScope } from '../services/core.js';
@@ -225,6 +226,7 @@ export async function listCustomers(req, res) {
   const sort = parseSort(req.query.sort, ['name', 'createdAt', 'code']);
   const { items, meta } = await paginate(Customer, filter, pg, { sort });
   const ids = items.map((c) => c._id);
+  const seesFinance = ['invoices:view', 'payments:view', 'ledger:view'].some((p) => hasPermission(req.user, p));
   const [projCounts, outstanding] = await Promise.all([
     Project.aggregate([{ $match: { customer: { $in: ids }, archivedAt: null } }, { $group: { _id: '$customer', total: { $sum: 1 }, active: { $sum: { $cond: [{ $in: ['$status', ['in_progress', 'approved', 'design', 'planning', 'quotation']] }, 1, 0] } } } }]),
     Invoice.aggregate([{ $match: { customer: { $in: ids }, status: { $in: ['issued', 'partially_paid', 'overdue'] } } }, { $group: { _id: '$customer', outstanding: { $sum: '$outstanding' } } }]),
@@ -234,7 +236,8 @@ export async function listCustomers(req, res) {
     ...c,
     projectCount: projCounts.find((p) => String(p._id) === String(c._id))?.total || 0,
     activeProjects: projCounts.find((p) => String(p._id) === String(c._id))?.active || 0,
-    outstanding: outstanding.find((o) => String(o._id) === String(c._id))?.outstanding || 0,
+    outstanding: seesFinance ? outstanding.find((o) => String(o._id) === String(c._id))?.outstanding || 0 : undefined,
+    openingBalance: seesFinance ? c.openingBalance : undefined,
   })), { ...meta, counts: Object.fromEntries(counts.map((x) => [x._id, x.n])) });
 }
 
@@ -260,13 +263,16 @@ export async function getCustomer(req, res) {
   ]);
   const inv = invoiceAgg[0] || { billed: 0, outstanding: 0, credited: 0 };
   const pay = paid[0] || { received: 0, unallocated: 0 };
+  const u = req.user;
+  const seesFinance = ['invoices:view', 'payments:view', 'ledger:view'].some((p) => hasPermission(u, p));
+  if (!seesFinance) { delete c.openingBalance; delete c.openingBalanceDate; }
   ok(res, {
     ...c,
-    projects,
-    financials: { billed: inv.billed, outstanding: inv.outstanding, credited: inv.credited, received: pay.received, advanceAvailable: pay.unallocated, openingBalance: c.openingBalance || 0 },
-    communications: recentComms,
-    documents,
-    estimates: estimates.map((e) => ({ _id: e._id, number: e.number, title: e.title, status: e.status, total: e.versions?.find((v) => v.version === e.currentVersion)?.totals?.grandTotal || 0, createdAt: e.createdAt })),
+    projects: seesFinance ? projects : projects.map(({ budget, ...p }) => p),
+    financials: seesFinance ? { billed: inv.billed, outstanding: inv.outstanding, credited: inv.credited, received: pay.received, advanceAvailable: pay.unallocated, openingBalance: c.openingBalance || 0 } : null,
+    communications: hasPermission(u, 'communications:view') ? recentComms : null,
+    documents: hasPermission(u, 'documents:view') ? documents : null,
+    estimates: !hasPermission(u, 'estimates:view') ? null : estimates.map((e) => ({ _id: e._id, number: e.number, title: e.title, status: e.status, total: e.versions?.find((v) => v.version === e.currentVersion)?.totals?.grandTotal || 0, createdAt: e.createdAt })),
   });
 }
 

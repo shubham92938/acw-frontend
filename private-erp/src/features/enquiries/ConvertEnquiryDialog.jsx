@@ -48,7 +48,7 @@ export function ConvertEnquiryDialog({ enquiry: e, open, onOpenChange, onDone })
   const setC = (k) => (ev) => setCustomer((p) => ({ ...p, [k]: ev.target.value }));
   const radio = (val, label, desc) => (
     <label className={cn('flex cursor-pointer gap-3 rounded-xl border p-3.5', mode === val ? 'border-primary bg-soft/40' : 'border-line')}>
-      <input type="radio" name="mode" className="mt-1 accent-[var(--color-primary)]" checked={mode === val} onChange={() => setMode(val)} />
+      <input type="radio" name="mode" className="mt-1 accent-[#174C3C]" checked={mode === val} onChange={() => setMode(val)} />
       <span><span className="block text-sm font-semibold">{label}</span><span className="block text-xs text-muted">{desc}</span></span>
     </label>
   );

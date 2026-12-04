@@ -98,6 +98,10 @@ async function loadProject(req, id, { lean = true } = {}) {
 }
 export { loadProject };
 
+/** Budget figures are financial data: hidden from roles without finance visibility (e.g. site supervisors). */
+const seesBudget = (u) => ['invoices:view', 'reports:financial', 'estimates:view', 'expenses:approve'].some((x) => hasPermission(u, x));
+const stripBudget = (p) => { const { budget, budgetBreakdown, ...rest } = p; return rest; };
+
 export async function listProjects(req, res) {
   let filter = { ...searchFilter(req.query.q, ['name', 'code', 'city', 'siteAddress']) };
   if (req.query.status) filter.status = { $in: String(req.query.status).split(',') };
@@ -112,7 +116,7 @@ export async function listProjects(req, res) {
     return sendCsv(res, 'acw-projects.csv', rows, [
       { label: 'Code', value: 'code' }, { label: 'Project', value: 'name' }, { label: 'Customer', value: (r) => r.customer?.name },
       { label: 'Type', value: 'projectType' }, { label: 'City', value: 'city' }, { label: 'Status', value: 'status' }, { label: 'Manager', value: (r) => r.manager?.name },
-      { label: 'Start', value: 'startDate' }, { label: 'Expected completion', value: 'expectedCompletionDate' }, { label: 'Budget (INR)', value: (r) => (r.budget / 100).toFixed(2) },
+      { label: 'Start', value: 'startDate' }, { label: 'Expected completion', value: 'expectedCompletionDate' }, ...(seesBudget(req.user) ? [{ label: 'Budget (INR)', value: (r) => (r.budget / 100).toFixed(2) }] : []),
     ]);
   }
   const pg = parsePagination(req.query);
@@ -124,7 +128,8 @@ export async function listProjects(req, res) {
   const counts = await Project.aggregate([{ $match: scoped }, { $group: { _id: '$status', n: { $sum: 1 } } }]);
   ok(res, items.map((p) => {
     const s = stages.find((x) => String(x._id) === String(p._id));
-    return { ...p, progress: s ? Math.round(s.avg) : 0, stagesDone: s?.done || 0, stagesTotal: s?.total || 0 };
+    const row = seesBudget(req.user) ? p : stripBudget(p);
+    return { ...row, progress: s ? Math.round(s.avg) : 0, stagesDone: s?.done || 0, stagesTotal: s?.total || 0 };
   }), { ...meta, counts: Object.fromEntries(counts.map((c) => [c._id, c.n])) });
 }
 
@@ -182,7 +187,7 @@ export async function getProject(req, res) {
   const progress = stages.length ? Math.round(stages.reduce((s, x) => s + (x.progress || 0), 0) / stages.length) : 0;
   const [designs, reports, openIssues, openDelays, openTasks, documents, upcomingVisits, designsInReview, pendingChangeRequests] = counts;
   ok(res, {
-    ...full,
+    ...(seesBudget(req.user) ? full : stripBudget(full)),
     progress,
     currentStage: stages.find((s) => s.status === 'in_progress') || stages.find((s) => s.status !== 'completed') || null,
     stages,
