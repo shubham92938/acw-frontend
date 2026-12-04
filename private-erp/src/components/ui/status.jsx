@@ -34,6 +34,8 @@ const MAP = {
   // priority / severity
   low: 'grey', medium: 'amber', high: 'red', critical: 'red', urgent: 'red',
   present: 'success', absent: 'red', half_day: 'amber', leave: 'blue', holiday: 'grey',
+  // materials
+  unbilled: 'amber', invoiced: 'blue', not_billable: 'grey', finalized: 'success', delivery: 'green', return: 'amber', correction: 'red', over_supplied: 'red', unplanned: 'amber',
 };
 
 export function StatusBadge({ status, label, tone, className, dot = false }) {

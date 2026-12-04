@@ -4,6 +4,13 @@ All notable changes to this project. Dates are in IST.
 
 ## [Unreleased]
 
+### Changed (2026-12-04)
+- The backend API moved to its own repository, [Acw-Backend-](https://github.com/shubham92938/Acw-Backend-). This repo now contains only `public-website/` and `private-erp/`. API and database docs live with the backend.
+
+### Added (2026-12-04, Phase 5)
+- House Design Workspace: designs list, floor-wise project workspace, drawing detail with a zoom/pan/pinch/fullscreen viewer, versions, review actions, customer approval recording, revision requests and approval timeline.
+- Materials: catalogue with rate history and images, suppliers, project material plan (rate snapshots, remaining = planned − supplied, finalise/reopen, history) and actual supply records with documents and corrections.
+
 ### Added (2026-12-04)
 - Private ERP app: app shell, auth screens, dashboard, enquiries inbox with conversion, customers, projects workspace (stage tracker, work assignment with completion approval, handover, activity).
 

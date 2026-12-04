@@ -102,8 +102,8 @@ function Overview({ p }) {
   const f = p.financials;
   const c = p.counts;
   const modules = [
-    can('designs:view') && { to: `/designs?project=${p._id}`, icon: PencilRuler, label: 'House designs', value: c.designs, sub: c.designsInReview ? `${c.designsInReview} in review` : 'Floor plans & versions' },
-    can('materialPlans:view', 'materialSupplies:view') && { to: `/materials/plans/${p._id}`, icon: Package, label: 'Materials', value: humanize(p.materialPlanStatus), sub: 'Plan vs actual supply' },
+    can('designs:view') && { to: `/designs/project/${p._id}`, icon: PencilRuler, label: 'House designs', value: c.designs, sub: c.designsInReview ? `${c.designsInReview} in review` : 'Floor plans & versions' },
+    can('materialPlans:view', 'materialSupplies:view') && { to: can('materialPlans:view') ? `/materials/plans/${p._id}` : `/materials?tab=supply&project=${p._id}`, icon: Package, label: 'Materials', value: humanize(p.materialPlanStatus), sub: 'Plan vs actual supply' },
     can('siteOps:view') && { to: `/site/reports?project=${p._id}`, icon: HardHat, label: 'Daily site reports', value: c.reports, sub: c.upcomingVisits ? `${c.upcomingVisits} visits scheduled` : 'Daily work register' },
     can('siteOps:view') && { to: `/site/change-requests?project=${p._id}`, icon: ClipboardList, label: 'Change requests', value: c.pendingChangeRequests, sub: 'Awaiting decision' },
     can('invoices:view') && { to: `/invoices?project=${p._id}`, icon: FileText, label: 'Invoices', value: f ? money(f.billed, { compact: true }) : '—', sub: f ? `${money(f.outstanding, { compact: true })} outstanding` : '' },

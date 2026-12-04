@@ -7,6 +7,11 @@ const CustomerDetail = lazy(() => import('@/features/customers/CustomerDetail'))
 const ProjectsList = lazy(() => import('@/features/projects/ProjectsList'));
 const ProjectDetail = lazy(() => import('@/features/projects/ProjectDetail'));
 const ProjectForm = lazy(() => import('@/features/projects/ProjectForm'));
+const DesignsList = lazy(() => import('@/features/designs/DesignsList'));
+const DesignDetail = lazy(() => import('@/features/designs/DesignDetail'));
+const ProjectDesignWorkspace = lazy(() => import('@/features/designs/ProjectDesignWorkspace'));
+const MaterialsHub = lazy(() => import('@/features/materials/MaterialsHub'));
+const ProjectMaterialPlan = lazy(() => import('@/features/materials/ProjectMaterialPlan'));
 
 /**
  * ERP route table. `perms`: any-of permissions required (re-checked by the API).
@@ -28,8 +33,15 @@ export const ROUTES = [
     { path: ':id/edit', crumb: 'Edit', perms: ['projects:edit'], element: <ProjectForm /> },
     { path: ':id/:tab?', crumb: 'Project', element: <ProjectDetail /> },
   ] },
-  { path: 'designs', crumb: 'House Design & Plans', perms: ['designs:view'], pending: 'House Design & Plans' },
-  { path: 'materials', crumb: 'Materials', perms: ['materials:view', 'materialPlans:view', 'materialSupplies:view'], pending: 'Materials' },
+  { path: 'designs', crumb: 'House Design & Plans', perms: ['designs:view'], children: [
+    { index: true, element: <DesignsList /> },
+    { path: 'project/:projectId', crumb: 'Workspace', element: <ProjectDesignWorkspace /> },
+    { path: ':id', crumb: 'Drawing', element: <DesignDetail /> },
+  ] },
+  { path: 'materials', crumb: 'Materials', perms: ['materials:view', 'materialPlans:view', 'materialSupplies:view'], children: [
+    { index: true, element: <MaterialsHub /> },
+    { path: 'plans/:projectId', crumb: 'Material plan', perms: ['materialPlans:view'], element: <ProjectMaterialPlan /> },
+  ] },
   { path: 'site', crumb: 'Site Management', perms: ['siteOps:view', 'labour:view'], pending: 'Site Management' },
   { path: 'estimates', crumb: 'Estimates', perms: ['estimates:view'], pending: 'Estimates & Quotations' },
   { path: 'invoices', crumb: 'Billing & Invoices', perms: ['invoices:view'], pending: 'Billing & Invoices' },

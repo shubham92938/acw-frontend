@@ -1,20 +1,55 @@
 # Development Progress
 
-_Last updated: 2026-12-04_
+_Last updated: 2026-12-04 (session 3)_
 
 ## Phase status
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1. Foundation | Repo, monorepo layout, backend architecture, models, auth, security middleware, docs, tests | ✅ Done |
+| 1. Foundation | Repos, frontend layout, backend architecture (now in the separate backend repo), models, auth, security middleware, docs, tests | ✅ Done |
 | 2. Public website | All public pages, enquiry/quote forms wired to API | ✅ Done (content editable from ERP once Settings UI lands) |
 | 3. ERP foundation | ERP app shell, auth screens, permission-aware navigation, dashboard | ✅ Done |
 | 4. Customers & projects | Enquiry inbox, customers, projects workspace, stages, tasks, handover | ✅ Done (team UI moves to Phase 8 settings) |
-| 5. Designs & materials | Design workspace + viewer, catalogue, plans, supply | 🔄 Next (API done) |
-| 6. Site operations | DPR, visits, issues, delays, change requests, labour, expenses | ⏳ API done, UI pending |
+| 5. Designs & materials | Design workspace + viewer, catalogue, plans, supply | ✅ Done |
+| 6. Site operations | DPR, visits, issues, delays, change requests, labour, expenses | 🔄 Next (API done) |
 | 7. Financial | Estimates, invoices, credit notes, payments, ledger, PDFs | ⏳ API done, UI pending |
 | 8. Comms & reporting | WhatsApp/email, logs, templates, reports, backup/export | ⏳ API done, UI pending |
 | 9. Finalisation | Accessibility/responsive pass, E2E checks, deployment hardening | ⏳ |
+
+## Session 3 (2026-12-04) — backend moved to its own repo; designs & materials
+
+### Repository split
+- The REST API now lives in **[Acw-Backend-](https://github.com/shubham92938/Acw-Backend-)**: a fresh, standalone npm project at the repo root with its own lockfile, `.env.example`, `.gitignore`, README, docs (API, database schema, security, deployment) and doc generators. All 22 integration tests pass there on their own.
+- This repo (**acw-frontend**) keeps `public-website/` and `private-erp/`. Root workspaces and scripts now cover the two frontends only. Both Vite dev servers proxy `/api` to `VITE_API_PROXY` (default `http://localhost:4000`).
+- Removed here: `backend/`, `scripts/gen-api-docs.mjs`, `docs/API_DOCUMENTATION.md`, `docs/DATABASE_SCHEMA.md` and their intro fragments. They are maintained in the backend repo.
+
+### Phase 5 — House Design Workspace
+- **Designs list** (`/designs`): status tabs with server counts, plus project, category and floor filters. Drawing cards show a preview, version, file count and designer.
+- **Floor-wise project workspace** (`/designs/project/:projectId`, a screen missing from the reference designs): drawings grouped by site plan, foundation, ground…terrace, with per-floor approval counts and upload-to-floor. Project → Overview → House designs opens it.
+- **Drawing detail** (`/designs/:id`):
+  - Viewer with zoom, pan, pinch, double-tap and fullscreen for images. PDFs render through a same-origin blob URL, so the API keeps `frame-ancestors 'none'`. DWG/DXF can be downloaded.
+  - Multi-file tabs.
+  - Read-only version history, where you can view any old version.
+  - New version upload (minor or major) that lists the open revision requests.
+  - Submit, approve, reject or request revision; reject and request revision need a note.
+  - Record the customer's decision: approver, method, date and an optional signed document.
+  - Revision requests (internal or from the customer), approval timeline, and editing details (category and floor are locked while approved). Archive and restore.
+
+### Phase 5 — Materials (not inventory)
+- **Catalogue and rates:** search, category counts, status and CSV export. The material drawer shows the image, rate history, update rate (with effective date and note) and usage by project. The add/edit form includes a public-catalogue toggle with an optional indicative price.
+- **Project material plan** (`/materials/plans/:projectId`):
+  - KPIs for planned value, supplied value, variance and over-supplied/unplanned lines.
+  - Planned vs supplied table where **remaining = planned − supplied**, with progress and a flag for over-supply.
+  - Add multiple lines (rate snapshot, or an override that is recorded), and edit with a required reason.
+  - Remove is blocked once there are supply records.
+  - Finalise and reopen, change history and CSV export.
+- **Actual supply:** record a delivery, return or correction, with challan documents and plan/remaining context. Supply defaults to the plan rate and warns about unplanned materials. The list shows filters, totals and an unbilled amount. The drawer shows documents, and only the challan, supplier, notes and billing fields can be edited. Invoiced records are locked, so changes go through correction entries.
+- **Suppliers:** list, add and edit, with validation for GSTIN, phone and email.
+- **Verified:**
+  - Upload → submit → request revision (a note is required) → v1.1 → approve → customer approval.
+  - Plan of 100 bags, 40 supplied, 60 remaining.
+  - jsdom render of every new screen as owner, designer, material manager and supervisor. Permission and project-scope denials were correct, and there were no runtime errors apart from jsdom's missing `URL.createObjectURL`.
+  - `vite build` is clean.
 
 ## Session 2 (2026-12-04) — ERP foundation, customers & projects
 
@@ -51,13 +86,12 @@ _Last updated: 2026-12-04_
 
 ## Known limitations / decisions
 
-- No MongoDB binary could be downloaded in the build sandbox; tests run against the dev-only wire-protocol shim. Run the suite against a real replica set before production (`MONGODB_URI=... npm test`).
+- No MongoDB binary could be downloaded in the build sandbox; tests run against the dev-only wire-protocol shim. Run the backend repo's suite against a real replica set before production (`MONGODB_URI=... npm test`).
 - PDFs print amounts as "INR 1,23,456.00" because the embedded Latin font subsets lack the ₹ glyph.
 - Redis/BullMQ intentionally not used (in-process scheduler is sufficient at current scale).
 
 ## Next tasks
 
-1. Phase 5: House Design Workspace (floor-wise versions, viewer with zoom/pan/pinch/fullscreen, review → revision → approval), materials catalogue, project material plan, actual supply (planned − supplied).
-2. Phase 6: daily work register, site visits, issues, delay tracker, change requests, labour & attendance (bulk entry), expenses.
-3. Phase 7: estimates, invoices, credit notes, payments/receipts, ledger overview.
-4. Phase 8: communication/WhatsApp logs, reports, team & roles, settings, audit logs, backup & export centre, notifications page.
+1. Phase 6: daily work register, site visits, issues, delay tracker, change requests, labour & attendance (bulk entry), expenses.
+2. Phase 7: estimates, invoices, credit notes, payments/receipts, ledger overview.
+3. Phase 8: communication/WhatsApp logs, reports, team & roles, settings, audit logs, backup & export centre, notifications page.
