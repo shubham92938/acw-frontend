@@ -1,11 +1,20 @@
 # ACW — Ajay Construction Works
 
-Frontends for ACW: the public website and the private construction ERP. The REST API lives in a separate repository, **[Acw-Backend-](https://github.com/shubham92938/Acw-Backend-)**.
+One React app holding both the **public website** and the **staff ERP**. You install once, build once and deploy once. The REST API lives in a separate repository, **[Acw-Backend-](https://github.com/shubham92938/Acw-Backend-)**.
 
-| Folder | What it is |
+| URL | What it is | Who |
+|---|---|---|
+| `/`, `/about`, `/services`, `/projects`, `/designs`, `/materials`, `/contact`, `/quote` | Public website | Anyone |
+| `/erp/login` (also `/login`) | Staff sign-in | Owner and team |
+| `/erp`, `/erp/projects`, `/erp/designs`, … | Construction ERP | Signed-in staff only, by role |
+
+Customers never get accounts. The footer has a small **Staff login** link. After you sign in with your email, the ERP opens.
+
+| Folder | Contents |
 |---|---|
-| [`public-website/`](public-website) | Marketing website — services, portfolio, house designs, materials catalogue, contact and quote forms (React + Vite) |
-| [`private-erp/`](private-erp) | Staff-only construction ERP — projects, designs, materials, site operations, billing, payments, reports (React + Vite) |
+| [`src/site/`](src/site) | Public website pages and components |
+| [`src/erp/`](src/erp) | ERP: app shell, auth, dashboard, enquiries, customers, projects, designs, materials, … |
+| [`src/main.jsx`](src/main.jsx) | Entry point. It loads the website or the ERP (as separate chunks) depending on the URL. |
 | [`docs/`](docs) | Overview, requirements, UI mapping, security, deployment, progress. API and database docs are in the [backend repo](https://github.com/shubham92938/Acw-Backend-/tree/main/docs). |
 
 ## Quick start
@@ -14,14 +23,13 @@ Start the API first. Follow the [backend README](https://github.com/shubham92938
 
 ```bash
 npm install
-npm run dev:web     # Website  → http://localhost:5173
-npm run dev:erp     # ERP      → http://localhost:5174
-npm run build       # production builds of both apps
+npm run dev         # http://localhost:5173 (website) and http://localhost:5173/erp (ERP)
+npm run build       # one production build in dist/
 ```
 
-Both dev servers proxy `/api` to `VITE_API_PROXY` (default `http://localhost:4000`), so the browser only calls relative URLs and cookies stay first-party.
+The dev server proxies `/api` to `VITE_API_PROXY` (default `http://localhost:4000`), so the browser only calls relative URLs and cookies stay first-party.
 
-See [`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md) and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+**Deploying on Render:** one Static Site. See [`render.yaml`](render.yaml) and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## Principles
 

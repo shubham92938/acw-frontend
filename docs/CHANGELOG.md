@@ -4,6 +4,13 @@ All notable changes to this project. Dates are in IST.
 
 ## [Unreleased]
 
+### Changed (2026-12-06)
+- The public website and the private ERP are now **one app**, with one install, one build and one deploy. The ERP lives under `/erp` (sign-in at `/erp/login`), and the website footer has a Staff login link. `public-website/` and `private-erp/` were replaced by `src/site/` and `src/erp/`.
+- Added `render.yaml` (one static site, with an `/api` rewrite to the backend and an SPA fallback) and `public/robots.txt`.
+
+### Fixed (2026-12-06)
+- After signing in, the ERP sometimes returned to the login page instead of opening.
+
 ### Changed (2026-12-04)
 - The backend API moved to its own repository, [Acw-Backend-](https://github.com/shubham92938/Acw-Backend-). This repo now contains only `public-website/` and `private-erp/`. API and database docs live with the backend.
 
