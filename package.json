@@ -1,17 +1,39 @@
 {
-  "name": "acw-ajay-construction-works",
-  "version": "0.1.0",
+  "name": "acw-frontend",
+  "version": "0.2.0",
   "private": true,
-  "description": "ACW — Ajay Construction Works: public website and private construction ERP (frontends). API: github.com/shubham92938/Acw-Backend-",
-  "workspaces": [
-    "public-website",
-    "private-erp"
-  ],
+  "type": "module",
+  "description": "ACW — Ajay Construction Works: public website + staff ERP in one React app (ERP under /erp, login required). API: github.com/shubham92938/Acw-Backend-",
   "scripts": {
-    "dev:web": "npm run dev -w @acw/public-website",
-    "dev:erp": "npm run dev -w @acw/private-erp",
-    "build": "npm run build -w @acw/public-website && npm run build -w @acw/private-erp",
-    "lint": "npm run lint --workspaces --if-present"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.10",
+    "@tanstack/react-query": "^5.108.4",
+    "@tanstack/react-table": "^9.3.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.87.0",
+    "motion": "^14.14.0",
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "react-router-dom": "^7.18.7",
+    "react-zoom-pan-pinch": "^4.4.0",
+    "recharts": "^3.11.3",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
   },
   "engines": {
     "node": ">=20"

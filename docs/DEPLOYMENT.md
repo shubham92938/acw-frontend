@@ -4,13 +4,8 @@
 
 | Repo | Contents |
 |---|---|
-| **acw-frontend** (this repo) | `public-website/` and `private-erp/` (Vite + React) |
-| **[Acw-Backend-](https://github.com/shubham92938/Acw-Backend-)** | REST API (Express 5 + MongoDB). Its setup, environment, seeding, tests, restore and API/schema docs are there. |
-
-## Requirements
-
-- Node.js 20+ and npm 10+.
-- A running ACW API (see the backend repo). Production needs a MongoDB replica set and an S3/R2 bucket.
+| **acw-frontend** (this repo) | One Vite + React app: the public website (`/`) and the staff ERP (`/erp`) |
+| **[Acw-Backend-](https://github.com/shubham92938/Acw-Backend-)** | REST API (Express 5 + MongoDB). Its setup, environment, seeding, tests and API/schema docs are there. |
 
 ## Local development
 
@@ -19,34 +14,46 @@
 npm install && cp .env.example .env    # set JWT_ACCESS_SECRET, OWNER_* (or USE_DEV_DB_SHIM=true for local work)
 npm run seed && npm run dev            # http://localhost:4000/api/v1
 
-# 2. Frontends — in this repo
+# 2. Frontend — in this repo
 npm install
-npm run dev:web                        # http://localhost:5173  (proxies /api)
-npm run dev:erp                        # http://localhost:5174  (proxies /api)
+npm run dev                            # website http://localhost:5173 · ERP http://localhost:5173/erp
 ```
 
-The browser only ever calls relative `/api/...` URLs. Both Vite configs proxy them to `VITE_API_PROXY` (default `http://localhost:4000`). Set it if the API runs elsewhere, for example `VITE_API_PROXY=http://192.168.1.20:4000 npm run dev:erp`.
+The browser only calls relative `/api/...` URLs, and the Vite dev server proxies them to `VITE_API_PROXY` (default `http://localhost:4000`).
 
-## Production topology
+## Deploying on Render (recommended setup)
 
-```
-https://www.example.com  → public-website/dist (static)   ┐
-https://erp.example.com  → private-erp/dist   (static)   ├─ reverse proxy routes /api/* → ACW API :4000
-                                                          ┘
-```
+You need two Render services: the **backend** (a Web Service from the backend repo) and **this frontend** (one Static Site).
 
-Keep the frontends and the API under the same parent domain, routing `/api/*` through the reverse proxy. That keeps the HTTP-only auth cookies first-party. Example Nginx location for each site:
+### 1. Backend (Web Service, from Acw-Backend-)
+- Build `npm ci --omit=dev`; start `node src/server.js`; health check `/api/v1/health`.
+- Environment variables:
+  - `NODE_ENV=production`, `MONGODB_URI` (MongoDB Atlas), `JWT_ACCESS_SECRET`, `COOKIE_SECURE=true`.
+  - Your frontend URL in three variables: `CORS_ORIGINS=https://<frontend-domain>`, `PUBLIC_SITE_BASE_URL=https://<frontend-domain>` and `ERP_BASE_URL=https://<frontend-domain>/erp`.
+  - Storage: `STORAGE_DRIVER=s3` with the `S3_*` variables. Render's disk is temporary, so uploads need R2 or S3.
+- Run `npm run seed` once (Render Shell) to create the owner account from `OWNER_*`.
+
+### 2. Frontend (Static Site, from this repo)
+- With the Blueprint: edit [`render.yaml`](../render.yaml), replace `YOUR-BACKEND-SERVICE` with the backend's URL, then choose **New → Blueprint** in Render.
+- Or set it up manually as **New → Static Site**:
+  - Build command: `npm ci && npm run build`
+  - Publish directory: `dist`
+  - **Redirects/Rewrites**, in this order:
+    1. `/api/*` → `https://<backend>.onrender.com/api/*`, action **Rewrite**
+    2. `/*` → `/index.html`, action **Rewrite**
+
+The `/api/*` rewrite keeps API calls on the frontend's own domain, so the HTTP-only login cookies are first-party. The `/*` rewrite lets direct links such as `/services` or `/erp/projects` load the app.
+
+> **Check after the first deploy:** sign in at `/erp/login`. Then open the browser's dev tools (Application → Cookies) and confirm the `acw_at` and `acw_rt` cookies were set for your frontend domain. If the ERP keeps returning to the login page, the `/api/*` rewrite is not forwarding requests to the backend correctly. Check its order (it must come first) and the backend URL.
+
+## Other hosts (Nginx, etc.)
+
+Serve `dist/` with an SPA fallback and forward `/api/` to the API:
 
 ```nginx
 location /api/ { proxy_pass http://127.0.0.1:4000; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; proxy_set_header X-Forwarded-Proto $scheme; }
 location / { try_files $uri /index.html; }
 ```
-
-### Steps
-
-1. Deploy and seed the API from the backend repo. Set `CORS_ORIGINS`, `ERP_BASE_URL` and `PUBLIC_SITE_BASE_URL` to the two frontend origins.
-2. In this repo: `npm ci && npm run build`.
-3. Deploy `public-website/dist` and `private-erp/dist` as static sites with SPA fallback, behind the reverse proxy above.
 
 ## WhatsApp Cloud API
 

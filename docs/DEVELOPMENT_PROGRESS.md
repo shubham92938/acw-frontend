@@ -1,6 +1,6 @@
 # Development Progress
 
-_Last updated: 2026-12-04 (session 3)_
+_Last updated: 2026-12-06 (session 4)_
 
 ## Phase status
 
@@ -15,6 +15,23 @@ _Last updated: 2026-12-04 (session 3)_
 | 7. Financial | Estimates, invoices, credit notes, payments, ledger, PDFs | ⏳ API done, UI pending |
 | 8. Comms & reporting | WhatsApp/email, logs, templates, reports, backup/export | ⏳ API done, UI pending |
 | 9. Finalisation | Accessibility/responsive pass, E2E checks, deployment hardening | ⏳ |
+
+## Session 4 (2026-12-06) — one frontend app for website + ERP
+
+- **Merged the two frontends into one React app**, at the repo root. There is one `package.json`, one `npm install`, one `npm run build` (output in `dist/`) and one Render Static Site.
+  - The public website is at `/` (`src/site`) and the staff ERP at `/erp/...` (`src/erp`). Sign-in is at `/erp/login`, and `/login`, `/admin` and `/dashboard` are shortcuts to it.
+  - Customers have no accounts. The website footer has a small **Staff login** link, and the ERP account menu has **View public website**.
+  - `src/main.jsx` chooses the area from the URL. Each area is a separate lazy chunk, so website visitors never download ERP code. The ERP router uses `basename: "/erp"`, so ERP code and backend-generated links (notifications, search) keep using ERP-relative paths.
+  - The two `index.css` themes were merged into one shared theme. Imports use the aliases `@site/…` and `@erp/…`.
+  - SEO: `robots.txt` disallows `/erp`, the ERP sets `noindex`, and `render.yaml` adds `X-Robots-Tag` for `/erp/*`.
+- **Render:** `render.yaml` defines the static site. Its `/api/*` rewrite to the backend keeps cookies first-party, and an SPA fallback serves all other paths. Set the backend's `ERP_BASE_URL` to `https://<domain>/erp` so reset and invite emails link correctly. The step-by-step guide is in `docs/DEPLOYMENT.md`.
+- **Bug fixed:** after a successful sign-in, the ERP could bounce straight back to the login page. `login()` cleared the whole query cache, which orphaned the mounted session query. It now removes the other cached data and writes the new session into the existing query.
+- **Verified:**
+  - `vite build` succeeds, and the website entry loads no ERP chunks.
+  - Rendered in jsdom against the live API:
+    - Every public page, plus redirects from signed-out `/erp/...` to `/erp/login`.
+    - The real sign-in form: owner and supervisor reach the ERP, and a wrong password shows an error.
+    - Every built ERP screen under `/erp`, with ERP links carrying the `/erp` prefix and the supervisor's permission denials working.
 
 ## Session 3 (2026-12-04) — backend moved to its own repo; designs & materials
 

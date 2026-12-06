@@ -17,7 +17,7 @@ Build status of each area is tracked in `DEVELOPMENT_PROGRESS.md`.
 
 | Ref # | Reference screen | Target implementation |
 |---|---|---|
-| 01 | Homepage | `public-website` Home — hero, services, process, CTA. Reference statistics replaced by non-numeric principles (no invented numbers). |
+| 01 | Homepage | Website (`src/site`) Home — hero, services, process, CTA. Reference statistics replaced by non-numeric principles (no invented numbers). |
 | 02 | About Us | About — content from ERP settings (`aboutIntro`, `philosophy`, principal, year). |
 | 03–04 | Services, Service Details | Services list + 7 detail pages (editable in ERP). |
 | 05–06 | Projects Gallery, Project Details | Projects (only `isPublic` projects; safe fields only). |
