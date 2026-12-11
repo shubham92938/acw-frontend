@@ -1,39 +1,18 @@
 # ACW — Ajay Construction Works
 
-One React app holding both the **public website** and the **staff ERP**. You install once, build once and deploy once. The REST API lives in a separate repository, **[Acw-Backend-](https://github.com/shubham92938/Acw-Backend-)**.
+A single React/Vite frontend for the public website and a staff workspace interface preview. Rebuilt from the selected landing-page concept in `designs/acw-landing-alternative.png`.
 
-| URL | What it is | Who |
-|---|---|---|
-| `/`, `/about`, `/services`, `/projects`, `/designs`, `/materials`, `/contact`, `/quote` | Public website | Anyone |
-| `/erp/login` (also `/login`) | Staff sign-in | Owner and team |
-| `/erp`, `/erp/projects`, `/erp/designs`, … | Construction ERP | Signed-in staff only, by role |
-
-Customers never get accounts. The footer has a small **Staff login** link. After you sign in with your email, the ERP opens.
-
-| Folder | Contents |
-|---|---|
-| [`src/site/`](src/site) | Public website pages and components |
-| [`src/erp/`](src/erp) | ERP: app shell, auth, dashboard, enquiries, customers, projects, designs, materials, … |
-| [`src/main.jsx`](src/main.jsx) | Entry point. It loads the website or the ERP (as separate chunks) depending on the URL. |
-| [`docs/`](docs) | Overview, requirements, UI mapping, security, deployment, progress. API and database docs are in the [backend repo](https://github.com/shubham92938/Acw-Backend-/tree/main/docs). |
-
-## Quick start
-
-Start the API first. Follow the [backend README](https://github.com/shubham92938/Acw-Backend-#quick-start); it serves `http://localhost:4000/api/v1`. Then:
+## Run locally
 
 ```bash
 npm install
-npm run dev         # http://localhost:5173 (website) and http://localhost:5173/erp (ERP)
-npm run build       # one production build in dist/
+npm run dev       # port 5173
+npm test          # production build + focused UI smoke tests
+npm run build
 ```
 
-The dev server proxies `/api` to `VITE_API_PROXY` (default `http://localhost:4000`), so the browser only calls relative URLs and cookies stay first-party.
+Public routes include home, about, services and service details, projects, designs, materials, contact and quote. `/erp` contains an explicitly labelled interface preview for the staff workspace. The homepage and catalogue imagery are generated concept illustrations, not photographs of ACW projects.
 
-**Deploying on Render:** one Static Site. See [`render.yaml`](render.yaml) and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+## Scope and limitations
 
-## Principles
-
-- JavaScript only (`.js` / `.jsx`), stack as specified in [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md).
-- No inventory management; materials are tracked as catalogue → project plan → actual site supply.
-- No fabricated data or integrations — unconfigured WhatsApp/email/storage show "configuration required".
-- Authentication via HTTP-only cookies; permissions and financial calculations enforced on the server.
+This repository contains frontend code only. Enquiries are not sent or saved; their forms validate and clearly communicate this. Contact details, real project data, customer records and company credentials have not been invented. The workspace has no login or access control and must not be used for confidential information. Its module views are navigation and empty-state shells, **not** complete management workflows. See `docs/DEVELOPMENT_PROGRESS.md` for next steps.
