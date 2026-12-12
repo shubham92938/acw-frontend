@@ -18,6 +18,7 @@ test('temporary customer, project and material planning workflow', async () => {
   async function save() { const form = doc.querySelector('.ws-form'); assert.ok(form); form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true})); await delay(); }
   try {
     await delay();
+    await click(byText('button','Clear preview')); await click(byText('button','Clear all preview records'));
     await click(byText('button','Add customer')); set('name','Sample customer'); set('phone','9999999999'); set('status','Active'); await save();
     assert.match(doc.body.textContent,/Sample customer/);
     await navigate('/erp/projects'); await click(byText('button','Add project'));
@@ -79,7 +80,7 @@ test('linked workspaces, bulk attendance and itemised drafts stay in the preview
   const set=(name,value)=>change(doc.querySelector(`[name="${name}"]`),value);
   const save=async()=>{doc.querySelector('.ws-form').dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));await delay();};
   try {
-    await delay(); await click(text('button','Add customer'));set('name','Customer A');set('phone','9999999999');set('status','Active');await save();
+    await delay(); await click(text('button','Clear preview')); await click(text('button','Clear all preview records')); await click(text('button','Add customer'));set('name','Customer A');set('phone','9999999999');set('status','Active');await save();
     await go('/erp/projects');await click(text('button','Add project'));set('name','House A');set('customerId',doc.querySelector('[name=customerId] option:nth-child(2)').value);set('type','Residential');set('location','Test');set('status','Planning');await save();
     await go('/erp/customers');await click(text('button','View'));await click([...doc.querySelectorAll('[role=tab]')].find(el=>el.textContent.includes('Projects')));assert.match(doc.querySelector('.ws-related-list').textContent,/House A/);await click(doc.querySelector('[aria-label="Close dialog"]'));
     await go('/erp/labour');await click(text('button','Add worker'));set('name','Worker A');set('status','Active');await save();await click(text('button','Attendance'));await click(text('button','Bulk attendance'));
