@@ -43,3 +43,13 @@ Build out the workspace frontend module by module, beginning with customer and p
 
 ### Still incomplete / next task
 This remains a frontend prototype: records disappear on refresh and are not protected; no real authentication, persistence, enquiry submission, official financial calculations, payment allocation, PDF generation, integrations or server-enforced permissions exist. Real customer/project content has not been supplied. Browser/device accessibility and visual testing, actual file-viewer gestures and end-to-end real-data workflows remain unverified. Next, conduct a real-browser mobile/accessibility pass and continue the remaining specialised frontend states and workflows, keeping all unfinished integrations explicitly identified.
+
+## 2026-12-09 — fictional sample data
+
+- Added clearly identified fictional examples to the public projects, designs and materials galleries, with category filters and enquiry links. Home shows an example project selection; imagery remains generated concept art, not completed ACW work.
+- The staff preview now starts with linked fictional sample records for all workspace areas, including customers, projects, stages, drawings, project-specific material plans, deliveries/returns, labour, draft financial screens and reports. Sample contact details are non-working placeholders; amounts are examples only.
+- Added confirmation-protected **Clear preview** and **Restore samples** controls. Both replace all temporary session records; refresh reloads the fictional examples and discards edits. No records are persisted and no live services were introduced.
+- Verified the production build and nine unit/jsdom tests, including sample relationships, the 500 planned / 320 net supplied / 180 remaining example, clear/restore confirmation and gallery filters. Real-browser visual and accessibility checks are still outstanding.
+
+### Next task
+Replace the illustrative catalogue and projects with approved content when supplied, and continue real-browser QA and frontend workflow refinement. Authentication, persistence, real enquiry submission and authoritative financial operations remain outside this frontend-only preview.

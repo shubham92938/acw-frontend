@@ -13,3 +13,7 @@
 ## 2026-12-09 — detailed workflow pass
 - Added related-record workspaces, bulk attendance, itemised non-financial drafts, design-review history and preview reports/CSV exports.
 - Added validation and automated tests for the new session-only interactions; no live data or authentication was introduced.
+
+## 2026-12-09 — sample data
+- Added explicitly fictional, linked sample workspace records and filterable public gallery examples.
+- Added confirmation-protected session clear/restore controls and tests for sample relationships and material quantities.
