@@ -59,3 +59,7 @@
 - Added labeled AI-generated sample material images and session-only material image selection, reused in related frontend material views.
 - Added a month and project-filterable site visit calendar, backed by temporary preview records.
 - Added automated image and calendar coverage; remaining reference work and limitations are tracked in `FEATURE_STATUS.md`.
+
+## 2026-12-09 — responsive layouts
+- Improved small-screen workspace banner, form controls, navigation, headings, hero and visit calendar; fixed the invisible/unlabelled mobile workspace search.
+- Added optional real-Chromium checks for public and ERP routes across narrow phones to wide displays, including representative interactions.

@@ -48,3 +48,15 @@ The **Communication** sidebar or a customer's **Work report** tab can prepare a 
 Choose **Load large demo** in the workspace banner and confirm to replace the current session with 1,524 linked fictional records, including 32 customers and 42 projects. The data, prices, contact details and images are examples only. **Restore samples** returns to the smaller dataset; refresh also resets changes. Search the workspace from the top bar, filter project files, and explore scoped material plans, supply and customer project timelines. None of this is secure storage or actual company activity. See `docs/FEATURE_STATUS.md` for what remains incomplete.
 
 Material examples include AI-generated imagery, not verified products. In the ERP catalogue, you may select a JPG or PNG (up to 5 MB) for a temporary material record; its image also appears in related project material views. Images are not uploaded or saved and disappear on refresh. The Site visits tab includes a temporary, project-filterable calendar; it does not schedule or notify anyone.
+
+### Responsive browser checks
+
+The optional Chromium suite checks public and ERP routes across viewport widths from 240 to 2560 pixels, plus navigation, forms and selected customer workflows. Install a supported Chromium browser and its system libraries, then run:
+
+```bash
+npm ci
+npx playwright-core install chromium   # or use an existing Chromium installation
+npm run test:responsive
+```
+
+To use a specific browser executable, set `CHROMIUM_EXECUTABLE_PATH` to its path. The script starts a temporary local Vite server and stops it when finished. These automated Chromium checks do not replace testing on physical devices or in other browsers.

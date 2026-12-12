@@ -12,6 +12,7 @@ import CommunicationWorkspace from './workspace/CommunicationWorkspace';
 import GlobalSearch from './workspace/GlobalSearch';
 import './style.css';
 import './improvements.css';
+import './responsive.css';
 
 const nav = [['/','Home'],['/about','About'],['/services','Services'],['/projects','Projects'],['/designs','Designs'],['/materials','Materials'],['/contact','Contact']];
 function ScrollTop(){ const {pathname}=useLocation(); useEffect(()=>{window.scrollTo(0,0)},[pathname]); return null }

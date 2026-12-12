@@ -1,0 +1,49 @@
+/* Responsive safeguards shared by the public site and the workspace. Wide
+   tables keep their own scroll containers instead of clipping the page. */
+#root, .erp, .erp-main, .erp-content, .service-section, .service-intro,
+.service-grid, .planning-copy, .erp-banner, .sample-controls { min-width: 0; }
+.service-section { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.erp-banner { flex-wrap: wrap; align-items: flex-start; }
+.erp-banner > span { flex: 1 1 260px; min-width: 0; }
+.sample-controls { min-width: 0; max-width: 100%; }
+.sample-control-buttons { max-width: 100%; }
+
+/* Switch to the public navigation drawer before the desktop links collide. */
+@media (max-width: 900px) {
+  .desktop-nav, .header-cta { display: none; }
+  .menu-toggle { display: grid; place-items: center; background: transparent; color: inherit; border: 0; padding: 8px; }
+  .mobile-menu { display: flex; position: absolute; left: 0; right: 0; top: 100%; background: #f7f7f1; color: #173b2e; flex-direction: column; padding: 12px 20px 22px; box-shadow: 0 12px 20px #112b2120; max-height: calc(100dvh - 72px); overflow-y: auto; }
+  .mobile-menu a { padding: 13px 5px; border-bottom: 1px solid #e3e8df; display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+  .mobile-menu .mobile-quote { margin-top: 15px; background: #174c3c; color: #fff; border: 0; border-radius: 8px; padding: 14px; }
+}
+@media (max-width: 1100px) {
+  .service-section { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .hero { height: auto; min-height: 690px; }
+  .hero-content { padding-bottom: 95px; }
+  .hero-content .desktop-break { display: none; }
+  .svc-filters, .svc-filters label { min-width: 0; max-width: 100%; }
+  .svc-filters input, .svc-filters select { min-width: 0; max-width: 100%; }
+  .erp-banner > span { flex-basis: 0; min-width: 0; }
+  .sample-controls { flex: 0 1 100%; margin-left: 0; align-items: flex-start; }
+  .sample-control-buttons { justify-content: flex-start; }
+  .erp-top .gs-trigger svg { display: block; }
+  .erp-top .gs-trigger { min-width: 44px; min-height: 44px; justify-content: center; }
+  .erp-sidebar { width: min(245px, 90vw); }
+  .cw-project-bar select, .dl-top label { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 400px) {
+  .wrap, .header-inner-wrap { width: calc(100% - 32px); }
+  .hero h1 { font-size: clamp(30px, 10vw, 40px); }
+  .page-intro h1, .not-found h1 { font-size: clamp(30px, 10vw, 40px); }
+  h1, h2, h3, h4, p, .logo-name, .ws-button { overflow-wrap: anywhere; }
+  .erp-content { padding: 18px 12px; }
+  .erp-top { padding-inline: 12px; }
+  .erp-banner { padding: 10px; }
+  .enquiry-form { padding: 18px; }
+  .ws-button { white-space: normal; }
+  .svc-filters, .svc-filters label { width: 100%; }
+  .svc-filters input, .svc-filters select { width: 100%; }
+  .cw-stage-cards { grid-template-columns: minmax(0, 1fr); }
+}
