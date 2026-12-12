@@ -54,3 +54,8 @@
 - Added 1,524 linked fictional records behind a confirmation-gated large-demo control, plus local workspace search and scalable project-file filters/pagination.
 - Expanded project material planning and timeline previews; fixed decimal supply arithmetic, stale pagination, project reassignment and missing-reference validation.
 - Repeated automated checks; the remaining reference screens, real-browser QA and non-frontend capabilities are documented in `FEATURE_STATUS.md`.
+
+## 2026-12-09 — material images and visit calendar
+- Added labeled AI-generated sample material images and session-only material image selection, reused in related frontend material views.
+- Added a month and project-filterable site visit calendar, backed by temporary preview records.
+- Added automated image and calendar coverage; remaining reference work and limitations are tracked in `FEATURE_STATUS.md`.

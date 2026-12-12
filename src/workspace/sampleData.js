@@ -26,9 +26,9 @@ export function createSampleRecords() {
     ],
     designApprovals: [{ id:'sample-approval-1', projectId:'sample-project-1', designId:'sample-design-1', reviewer:'Sample Reviewer', method:'Meeting', date:'2026-09-01', status:'Approved', decision:'Example review only.' }],
     materials: [
-      { id:'sample-material-1', name:'Cement', category:'Binder', brand:'Example brand', unit:'Bags', rate:'380', status:'Active', notes:'Illustrative rate, not a public price.' },
-      { id:'sample-material-2', name:'Steel', category:'Reinforcement', brand:'Example brand', unit:'kg', rate:'65', status:'Active', notes:'Illustrative rate, not a public price.' },
-      { id:'sample-material-3', name:'Bricks', category:'Masonry', brand:'Example brand', unit:'Pieces', rate:'8', status:'Active' }
+      { id:'sample-material-1', sampleImage:'/images/materials/cement.jpg', name:'Cement', category:'Binder', brand:'Example brand', unit:'Bags', rate:'380', status:'Active', notes:'Illustrative rate, not a public price.' },
+      { id:'sample-material-2', sampleImage:'/images/materials/steel.jpg', name:'Steel', category:'Reinforcement', brand:'Example brand', unit:'kg', rate:'65', status:'Active', notes:'Illustrative rate, not a public price.' },
+      { id:'sample-material-3', sampleImage:'/images/materials/bricks.jpg', name:'Bricks', category:'Masonry', brand:'Example brand', unit:'Pieces', rate:'8', status:'Active' }
     ],
     materialPlans: [
       { id:'sample-plan-1', projectId:'sample-project-1', materialId:'sample-material-1', quantity:'500', rate:'380' },
