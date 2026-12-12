@@ -37,7 +37,7 @@ test('temporary customer, project and material planning workflow', async () => {
     set('projectId',doc.querySelector('[name=projectId] option:nth-child(2)').value); set('materialId',doc.querySelector('[name=materialId] option:nth-child(2)').value); set('kind','Return'); set('quantity','41'); set('date','2026-12-09'); await save();
     assert.match(doc.querySelector('[role=alert]').textContent,/cannot exceed/);
     await click(doc.querySelector('[aria-label="Close dialog"]'));
-    await navigate('/erp/designs'); await click(byText('button','Add drawing'));
+    await navigate('/erp/designs'); await click(byText('button','Table')); await click(byText('button','Add drawing'));
     set('projectId',doc.querySelector('[name=projectId] option:nth-child(2)').value); set('name','Ground plan'); set('floor','Ground floor'); set('category','Architectural'); set('version','1.0'); set('status','Approved'); await save();
     await click(byText('button','View')); assert.equal(byText('button','Edit').disabled,true); assert.equal(byText('button','Remove').disabled,true);
     await click(byText('button','Create revision')); assert.equal(doc.querySelector('[name=projectId]').disabled,true); set('version','1.0'); await save(); assert.match(doc.querySelector('[role=alert]').textContent,/version already exists/);

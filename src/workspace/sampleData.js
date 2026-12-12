@@ -21,7 +21,7 @@ export function createSampleRecords() {
     tasks: [{ id:'sample-task-1', projectId:'sample-project-1', name:'Review site measurements', assignee:'Sample Supervisor', dueDate:'2026-12-20', status:'Open' }],
     handovers: [{ id:'sample-handover-1', projectId:'sample-project-1', date:'2027-03-31', status:'Preparing', checklist:'Sample checklist: final inspection and documentation.' }],
     designs: [
-      { id:'sample-design-1', projectId:'sample-project-1', name:'Ground floor plan', floor:'Ground floor', category:'Architectural', version:'1.0', status:'Approved', notes:'Illustrative drawing record; no file attached.', history:[{ status:'Approved', note:'Sample review only', date:'2026-09-01T09:00:00.000Z' }] },
+      { id:'sample-design-1', projectId:'sample-project-1', name:'Ground floor plan', floor:'Ground floor', category:'Architectural', version:'1.0', status:'Approved', sampleImage:'/images/samples/floor-plan.svg', notes:'Fictional illustration, not a construction drawing.', history:[{ status:'Approved', note:'Sample review only', date:'2026-09-01T09:00:00.000Z' }] },
       { id:'sample-design-2', projectId:'sample-project-2', name:'Front elevation', floor:'Elevation', category:'Elevation', version:'1.0', status:'Under Review', notes:'Illustrative drawing record; no file attached.' }
     ],
     designApprovals: [{ id:'sample-approval-1', projectId:'sample-project-1', designId:'sample-design-1', reviewer:'Sample Reviewer', method:'Meeting', date:'2026-09-01', status:'Approved', decision:'Example review only.' }],
@@ -39,7 +39,7 @@ export function createSampleRecords() {
       { id:'sample-supply-2', projectId:'sample-project-1', materialId:'sample-material-1', kind:'Return', quantity:'20', date:'2026-08-12', supplier:'Sample Supplier', rate:'380' },
       { id:'sample-supply-3', projectId:'sample-project-1', materialId:'sample-material-2', kind:'Delivery', quantity:'800', date:'2026-08-11', supplier:'Sample Supplier', rate:'65' }
     ],
-    dailyWork: [{ id:'sample-work-1', projectId:'sample-project-1', date:'2026-12-08', name:'RCC formwork inspection', supervisor:'Sample Supervisor', labourCount:'8', notes:'Illustrative work entry.' }],
+    dailyWork: [{ id:'sample-work-1', projectId:'sample-project-1', date:'2026-12-08', name:'RCC formwork inspection', supervisor:'Sample Supervisor', category:'Concrete & RCC', labourCount:'8', workHours:'7', materialsUsed:'Example reinforcement and formwork materials', deliveries:'Illustrative delivery noted', observations:'Example inspection observation', nextPlan:'Continue formwork review', notes:'Illustrative work entry.' }],
     siteVisits: [{ id:'sample-visit-1', projectId:'sample-project-1', date:'2026-12-15', name:'Progress review', visitor:'Sample Visitor', observations:'Example site visit.' }],
     issues: [{ id:'sample-issue-1', projectId:'sample-project-1', name:'Review opening dimensions', priority:'Medium', assignee:'Sample Supervisor', dueDate:'2026-12-16', status:'Open', description:'Illustrative issue only.' }],
     delays: [{ id:'sample-delay-1', projectId:'sample-project-1', name:'Example delivery delay', reason:'Illustrative scheduling change', revisedDate:'2026-12-18', impact:'Example record only.' }],
@@ -54,7 +54,13 @@ export function createSampleRecords() {
     communications: [{ id:'sample-communication-1', customerId:'sample-customer-1', date:'2026-12-08', channel:'Call', name:'Sample project update', message:'Illustrative conversation; no message was sent.' }],
     team: [{ id:'sample-team-1', name:'Sample Team Member', email:'team@example.invalid', role:'Project Manager', status:'Active' }],
     reports: [{ id:'sample-report-1', name:'Sample project review', type:'Project progress', from:'2026-12-01', to:'2026-12-31' }],
-    documents: [{ id:'sample-document-1', projectId:'sample-project-1', name:'Sample project document', category:'Other', notes:'Illustrative metadata only; no file attached.' }],
+    documents: [
+      { id:'sample-document-1', projectId:'sample-project-1', name:'Sample project document', category:'Other', notes:'Illustrative metadata only; no file attached.' },
+      { id:'sample-house-image-1', projectId:'sample-project-1', name:'Courtyard home concept', category:'House image', sampleImage:'/images/home-hero.jpg', notes:'AI-generated concept, not an ACW project.' },
+      { id:'sample-drawing-file-1', projectId:'sample-project-1', name:'Illustrative floor plan', category:'Drawing', sampleImage:'/images/samples/floor-plan.svg', notes:'Fictional diagram, not a construction drawing.' },
+      { id:'sample-quotation-file-1', projectId:'sample-project-1', name:'Sample quotation preview', category:'Quotation', sampleImage:'/images/samples/quotation.svg', notes:'Fictional example; not an offer or verified charge.' },
+      { id:'sample-house-image-2', projectId:'sample-project-2', name:'Terrace home concept', category:'House image', sampleImage:'/images/hero.jpg', notes:'AI-generated concept, not an ACW project.' }
+    ],
     notifications: [{ id:'sample-notification-1', name:'Sample site visit reminder', date:'2026-12-15', status:'Unread', notes:'Illustrative reminder; no notification was delivered.' }],
     settings: [{ id:'sample-setting-1', name:'Currency', value:'INR', notes:'Sample preview setting only.' }]
   };

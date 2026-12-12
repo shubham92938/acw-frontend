@@ -17,3 +17,27 @@
 ## 2026-12-09 — sample data
 - Added explicitly fictional, linked sample workspace records and filterable public gallery examples.
 - Added confirmation-protected session clear/restore controls and tests for sample relationships and material quantities.
+
+## 2026-12-09 — customer-centred preview
+- Added customer cards, scoped project workspaces and an editable report with optional, consent-gated manual WhatsApp handoff.
+- Added customer isolation, missing-data and handoff tests; no persistence, security or automatic sending was introduced.
+
+## 2026-12-09 — public project enquiry
+- Added concept imagery, homeowner planning guidance and more detailed, optional project and material inputs.
+- Added a copyable local enquiry preview and documented the focused construction research; enquiries are not sent or saved.
+
+## 2026-12-09 — ERP dashboard design pass
+- Reworked the dashboard using preview-record counts, project stages, quick links, work assignments, site entries and enquiries.
+- Added stage and material snapshots inside customer project overviews; maintained customer scoping and frontend-only safeguards.
+
+## 2026-12-09 — project file library
+- Added session-only house image, drawing and quotation attachments under customer project files and sidebar Documents, with project selection and fictional demo visuals.
+- Added file validation and customer/project scope tests; no upload, storage or automatic sharing was added.
+
+## 2026-12-09 — daily site reports page
+- Built reference-informed site report listing, detailed field form, temporary photo previews and report details with project/customer linkage.
+- Preserved other site tabs and preview CSV; reports remain session-only and do not issue approvals, create financial records or send photos.
+
+## 2026-12-09 — house plans library page
+- Added project/category-filtered drawing cards with preview images, version/status context and a retained table mode, plus customer-scoped navigation.
+- Preserved session-only reviews and strengthened revision-family safeguards; no actual approvals, uploads or persistence were added.
