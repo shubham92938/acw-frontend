@@ -11,7 +11,7 @@ export function createExtendedSampleRecords() {
     ['Electrical cable','Electrical','Metres','32'],['Water pipe','Plumbing','Length','250'],['Ceramic tiles','Finishes','Sq ft','65'],
     ['Primer','Finishes','Litres','140'],['Paint','Finishes','Litres','250'],['Waterproofing compound','Finishes','kg','180']
   ];
-  fixtureMaterials.forEach(([name,category,unit,rate],i)=>data.materials.push({id:`demo-material-${stamp(i+1)}`,name:`Demo ${name}`,category,brand:'Example brand',unit,rate,status:'Active',notes:'Fictional rate for interface testing only.'}));
+  fixtureMaterials.forEach(([name,category,unit,rate],i)=>data.materials.push({id:`demo-material-${stamp(i+1)}`,name:`Demo ${name}`,sampleImage:name === 'Coarse aggregate' ? '/images/materials/aggregate.jpg' : undefined,category,brand:'Example brand',unit,rate,status:'Active',notes:'Fictional rate for interface testing only.'}));
   for(let i=1;i<=16;i++) data.workers.push({id:`demo-worker-${stamp(i)}`,name:`Demo Worker ${stamp(i)}`,category:['Mason','Carpenter','Helper','Electrician'][i%4],contractor:'Demo Contractor',phone:'0000000000',status:'Active'});
   for(let i=1;i<=30;i++) {
     const n=stamp(i), customerId=`demo-customer-${n}`;

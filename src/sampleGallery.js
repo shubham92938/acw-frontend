@@ -11,8 +11,10 @@ export const sampleGallery = {
     { id:'materials', title:'Material palette', category:'Ideas', description:'A sample palette of textures for a considered home.', image:'/images/materials.jpg', service:'House elevations and 3D design' }
   ],
   materials: [
-    { id:'cement', title:'Cement', category:'Structure', description:'Example binder for foundations and structural work. Unit: bag.', image:'/images/construction.jpg', service:'Construction material supply' },
-    { id:'steel', title:'Reinforcement steel', category:'Structure', description:'Example reinforcement material for concrete work. Unit: kg.', image:'/images/construction.jpg', service:'Construction material supply' },
+    { id:'cement', title:'Cement', category:'Structure', description:'Example binder for foundations and structural work. Unit: bag.', image:'/images/materials/cement.jpg', service:'Construction material supply' },
+    { id:'steel', title:'Reinforcement steel', category:'Structure', description:'Example reinforcement material for concrete work. Unit: kg.', image:'/images/materials/steel.jpg', service:'Construction material supply' },
+    { id:'bricks', title:'Clay bricks', category:'Structure', description:'Example masonry units for walls. Unit: piece.', image:'/images/materials/bricks.jpg', service:'Construction material supply' },
+    { id:'aggregate', title:'Coarse aggregate', category:'Structure', description:'Example crushed stone for concrete work. Unit: cubic ft.', image:'/images/materials/aggregate.jpg', service:'Construction material supply' },
     { id:'finishes', title:'Surface finishes', category:'Finishes', description:'Example tiles and finishes for interior surfaces. Unit: sq. ft.', image:'/images/materials.jpg', service:'Construction material supply' }
   ]
 };
