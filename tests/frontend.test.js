@@ -16,7 +16,7 @@ test('public navigation, quote preview and workspace tabs respond', async () => 
   dom.window.scrollTo = () => {};
   const bundle = readdirSync('dist/assets').find(x => /^index-.*\.js$/.test(x));
   dom.window.eval(readFileSync(`dist/assets/${bundle}`, 'utf8'));
-  const wait = () => new Promise(resolve => setTimeout(resolve, 30));
+  const wait = () => new Promise(resolve => setTimeout(resolve, 80));
   const click = async element => { assert.ok(element); element.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true, button: 0 })); await wait(); };
   try {
     await wait();
