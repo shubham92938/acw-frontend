@@ -34,3 +34,15 @@ Under **Site Operations → Daily work**, create, review, edit, filter and remov
 ### House plans library preview
 
 **House Designs → All drawings** offers project/category filters, card and table views, and project-linked version and review previews. Each customer's **House designs** tab links back to the scoped library. Attach JPG/PNG/PDF files (up to 5 MB) to drawing versions for this session; the sample plan is fictional and not suitable for construction. Drawing attachments are separate from the project file library and are not uploaded, approved or saved.
+
+### Project estimate builder preview
+
+In **Estimates & quotations**, open the estimate builder or select **Builder** for an existing draft. You can also start a project-scoped draft from a customer's **Charges & documents** tab. Add manual items or copy editable snapshots from the material catalogue or that project's material plan. These snapshots do not update plans, catalogue rates or actual supply. Values and statuses are unverified, and no totals, quotation, invoice or offer are calculated, issued or saved. All changes disappear on refresh.
+
+### Customer message preview
+
+The **Communication** sidebar or a customer's **Work report** tab can prepare a project-scoped update and show an illustrative live message preview. Starting-section presets can be customised. Reset edited text before changing the project or report sections. A number and explicit permission confirmation are required to open a prefilled WhatsApp link; the user must send it manually. No file is attached, no message is sent by this frontend, and delivery is not recorded. Composer state is temporary and must not contain private data.
+
+### Large fictional demo and workspace search
+
+Choose **Load large demo** in the workspace banner and confirm to replace the current session with 1,524 linked fictional records, including 32 customers and 42 projects. The data, prices, contact details and images are examples only. **Restore samples** returns to the smaller dataset; refresh also resets changes. Search the workspace from the top bar, filter project files, and explore scoped material plans, supply and customer project timelines. None of this is secure storage or actual company activity. See `docs/FEATURE_STATUS.md` for what remains incomplete.

@@ -1,0 +1,40 @@
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { buildWorkReport, normalizeWhatsAppNumber } from './customerReport';
+import './reportComposer.css';
+
+const presets = {
+  progress: {label:'Project progress', sections:{stages:true,work:true,materials:false,issues:false,charges:false}},
+  materials: {label:'Material update', sections:{stages:false,work:false,materials:true,issues:false,charges:false}},
+  issues: {label:'Site issues', sections:{stages:false,work:false,materials:false,issues:true,charges:false}},
+  charges: {label:'Draft charges (unverified)', sections:{stages:false,work:false,materials:false,issues:false,charges:true}},
+};
+const sectionChoices=[['stages','Stage progress'],['work','Daily work'],['materials','Material plan and supply'],['issues','Site issues'],['charges','Unverified quotation and invoice draft lines']];
+
+export default function ReportComposer({ customer, projects, records, selectedProject='all', onDirtyChange }) {
+  const initialProject = selectedProject !== 'all' ? selectedProject : projects.length === 1 ? projects[0].id : '';
+  const [projectId,setProjectId] = useState(initialProject);
+  const [sections,setSections] = useState({...presets.progress.sections});
+  const [preset,setPreset] = useState('progress');
+  const [note,setNote] = useState(''); const [phone,setPhone] = useState(''); const [consent,setConsent] = useState(false); const [feedback,setFeedback] = useState(''); const [edit,setEdit] = useState(null);
+  const generated = buildWorkReport({ records, customer, projectId, sections, note });
+  const message = edit?.base === generated ? edit.text : generated;
+  const edited = !!edit && edit.base === generated && edit.text !== generated;
+  const number = normalizeWhatsAppNumber(phone);
+  let encoded=''; let encodingError=false;
+  try { encoded=encodeURIComponent(message); } catch { encodingError=true; }
+  const tooLong = encoded.length > 3500;
+  const confirmed = consent && consent.message === message && consent.number === number && consent.customerId === customer?.id && consent.projectId === projectId;
+  const href = message.trim() && number && confirmed && !tooLong && !encodingError ? `https://wa.me/${number}?text=${encoded}` : '';
+  const project=projects.find(p=>p.id===projectId);
+  const dirty=edited || !!note || !!phone || preset!=='progress' || projectId!==initialProject || !!consent;
+  useEffect(()=>{onDirtyChange?.(dirty)},[dirty,onDirtyChange]);
+  const copy = async () => { try { if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable'); await navigator.clipboard.writeText(message); setFeedback('Report copied. It has not been sent.'); } catch { setFeedback('Could not copy automatically. Select and copy the preview text below.'); } };
+  const reset=()=>{setEdit(null);setConsent(false);setFeedback('Message rebuilt from the selected report sections. It has not been sent.')};
+  return <section className="cw-panel cw-report rc-panel"><div className="cw-panel-heading"><div><span className="cw-overline">CUSTOMER UPDATE · PREVIEW</span><h3>Prepare a work report</h3><p>Choose a project, review the text and decide what to share.</p></div><MessageCircle size={21}/></div><div className="cw-alert">Preview only: the records are fictional or temporary. This is not an official report or a verified financial statement. No message is sent automatically.</div>
+    <div className="rc-grid"><div className="rc-compose"><h4>Compose customer update</h4><p className="rc-intro">Choose a starting point and tailor the sections for this project.</p><div className="rc-fields"><label className="cw-field">Project *<select aria-label="Report project" disabled={edited} value={projectId} onChange={e=>{setProjectId(e.target.value);setEdit(null);setConsent(false);setFeedback('');}}><option value="">Select this customer’s project</option>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><label className="cw-field">Starting sections<select aria-label="Report starting sections" disabled={edited} value={preset} onChange={e=>{const value=e.target.value;setPreset(value);if(presets[value])setSections({...presets[value].sections});setConsent(false);setFeedback('')}}>{Object.entries(presets).map(([key,item])=><option key={key} value={key}>{item.label}</option>)}<option value="custom">Custom selection</option></select></label></div>
+      <fieldset className="cw-checks" disabled={edited}><legend>Include in report</legend>{sectionChoices.map(([key,label])=><label key={key}><input type="checkbox" checked={sections[key]} onChange={e=>{setSections(old=>({...old,[key]:e.target.checked}));setPreset('custom');setConsent(false);setFeedback('')}}/>{label}</label>)}</fieldset>{sections.charges && <p className="cw-small-warning">Draft rates are unverified. No total, payment balance or official charge is calculated.</p>}<label className="cw-field">Additional note (optional)<textarea rows="3" maxLength={1200} disabled={edited} value={note} onChange={e=>{setNote(e.target.value);setConsent(false);setFeedback('')}} placeholder="Add a short update"/></label>
+      <label className="cw-field">Editable message text<textarea className="cw-message" aria-label="Message preview" disabled={!generated} value={generated ? message : 'Select a project to prepare a preview.'} onChange={e=>{setEdit({base:generated,text:e.target.value});setConsent(false);setFeedback('')}} rows="12"/></label><div className="rc-editor-actions"><button type="button" className="ws-button ws-secondary" disabled={!message.trim()} onClick={copy}>Copy report</button>{edited && <button type="button" className="ws-button ws-secondary" onClick={reset}>Reset edited text</button>}</div>{edited && <p className="rc-edit-note">Your edited text is preserved. To change the project, sections or note, reset the edited text first; this discards your text edits.</p>}{feedback && <p role="status" className="cw-feedback">{feedback}</p>}
+    </div><div className="rc-phone"><div className="rc-phone-head"><strong>ACW · Message preview</strong><span>NOT SENT</span></div><div className="rc-chat"><p className="rc-chat-label">Illustrative preview for {customer?.name || 'customer'}{project ? ` · ${project.name}` : ''}</p><div className="rc-bubble" aria-label="Live message appearance">{message || 'Select a project to see the message preview.'}</div></div><p className="rc-preview-help">Text only. WhatsApp may format this differently. No files or photos are included.</p></div></div>
+    <div className="cw-share"><h4>Share manually with WhatsApp</h4><p>Enter the recipient’s number with country code. Opening WhatsApp shares the preview text with WhatsApp; you must review and send it there. Files are not included.</p><label className="cw-field">Recipient number (international format)<input type="tel" autoComplete="off" placeholder="e.g. +91 98765 43210" value={phone} onChange={e=>{setPhone(e.target.value);setConsent(false);}}/></label>{phone && !number && <p className="cw-small-warning">Enter a valid international number beginning with + and country code.</p>}<label className="cw-confirm"><input type="checkbox" disabled={!number || !message.trim() || tooLong || encodingError} checked={!!confirmed} onChange={e=>setConsent(e.target.checked ? {message,number,customerId:customer?.id,projectId} : false)}/> I have checked the recipient and content and have permission to share this information.</label>{tooLong && <p className="cw-small-warning">This message is too long for the WhatsApp link. Unselect a section or shorten the note.</p>}{encodingError && <p className="cw-small-warning">The message contains an unsupported character. Remove it before opening WhatsApp.</p>}{href ? <a className="ws-button ws-primary" href={href} target="_blank" rel="noopener noreferrer">Open WhatsApp <ArrowUpRight size={15}/></a> : <button className="ws-button ws-primary" type="button" disabled>Open WhatsApp <ArrowUpRight size={15}/></button>}<p className="cw-help">The app cannot confirm delivery and does not record a sent message.</p></div></section>;
+}

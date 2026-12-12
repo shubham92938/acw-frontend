@@ -1,3 +1,4 @@
+import { displayQuantity, remainingQuantity, sumSupply } from './quantityMath.js';
 // Customer-scoped preview helpers; these are UI filters, not authorization controls.
 export function customerProjects(records, customerId) {
   return (records.projects || []).filter(project => project.customerId === customerId);
@@ -16,13 +17,13 @@ export function customerProjectData(records, customerId, projectId) {
 }
 export function formatQuantity(value) {
   const number = Number(value);
-  return Number.isFinite(number) ? number.toLocaleString('en-IN', { maximumFractionDigits: 3 }) : '—';
+  return Number.isFinite(number) ? displayQuantity(number) : '—';
 }
 export function materialName(records, materialId) {
   return (records.materials || []).find(material => material.id === materialId)?.name || 'Unavailable material';
 }
 export function netProjectSupply(data, materialId) {
-  return data.supplies.filter(item => item.materialId === materialId).reduce((total, item) => total + (item.kind === 'Return' ? -1 : 1) * Number(item.quantity || 0), 0);
+  return sumSupply(data.supplies.filter(item => item.materialId === materialId));
 }
 export function normalizeWhatsAppNumber(value) {
   const compact = String(value || '').replace(/[\s()-]/g, '');
@@ -49,7 +50,7 @@ export function buildWorkReport({ records, customer, projectId, sections, note =
     data.plans.forEach(plan => {
       const unit = (records.materials || []).find(item => item.id === plan.materialId)?.unit || '';
       const supplied = netProjectSupply(data, plan.materialId);
-      lines.push(`• ${materialName(records, plan.materialId)}: planned ${formatQuantity(plan.quantity)} ${unit}, net supplied ${formatQuantity(supplied)} ${unit}, remaining ${formatQuantity(Number(plan.quantity) - supplied)} ${unit}`.trim());
+      lines.push(`• ${materialName(records, plan.materialId)}: planned ${formatQuantity(plan.quantity)} ${unit}, net supplied ${formatQuantity(supplied)} ${unit}, remaining ${formatQuantity(remainingQuantity(plan.quantity, supplied))} ${unit}`.trim());
     });
   }
   if (sections.issues) {

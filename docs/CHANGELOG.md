@@ -41,3 +41,16 @@
 ## 2026-12-09 — house plans library page
 - Added project/category-filtered drawing cards with preview images, version/status context and a retained table mode, plus customer-scoped navigation.
 - Preserved session-only reviews and strengthened revision-family safeguards; no actual approvals, uploads or persistence were added.
+
+## 2026-12-09 — project estimate builder preview
+- Added a project-scoped, itemised draft builder with catalogue and project-plan snapshots, editable values, validation and customer workspace access.
+- Preserved the existing estimate register; the builder does not calculate totals, create an offer or persist/send records.
+
+## 2026-12-09 — customer message preview
+- Added a reference-informed, project-scoped live text preview and section presets in both customer work reports and sidebar Communication.
+- Preserved consent-gated manual WhatsApp handoff, unverified draft labels, text-only sharing and session-only limitations; added discard and consent-reset safeguards.
+
+## 2026-12-09 — broader ERP preview and large demo
+- Added 1,524 linked fictional records behind a confirmation-gated large-demo control, plus local workspace search and scalable project-file filters/pagination.
+- Expanded project material planning and timeline previews; fixed decimal supply arithmetic, stale pagination, project reassignment and missing-reference validation.
+- Repeated automated checks; the remaining reference screens, real-browser QA and non-frontend capabilities are documented in `FEATURE_STATUS.md`.

@@ -8,6 +8,8 @@ import { sampleGallery } from './sampleGallery';
 import CustomerWorkspace from './workspace/CustomerWorkspace';
 import Dashboard from './workspace/Dashboard';
 import ProjectFiles from './workspace/ProjectFiles';
+import CommunicationWorkspace from './workspace/CommunicationWorkspace';
+import GlobalSearch from './workspace/GlobalSearch';
 import './style.css';
 import './improvements.css';
 
@@ -74,6 +76,7 @@ const moduleDescriptions={dashboard:'A clear view of the work that keeps your pr
 const moduleIcons={dashboard:Grid2X2,enquiries:ClipboardCheck,customers:Users,projects:Building2,designs:PencilRuler,materials:Package,site:HardHat,labour:Users,estimates:FileText,expenses:FileText,invoices:FileText,payments:Layers3,communications:BookOpen,team:Users,reports:Grid2X2,documents:FileText,notifications:BadgeCheck,settings:Compass};
 function Erp(){
   const { module = 'dashboard', recordId } = useParams();
+  const location=useLocation();
   const [menu, setMenu] = useState(false);
   const { records } = useWorkspace();
   const active = erpModules.find(([id]) => id === module);
@@ -87,10 +90,10 @@ function Erp(){
       <Link className="back-site" to="/"><ArrowLeft size={15}/> Back to website</Link>
     </aside>
     {menu&&<button className="erp-scrim" aria-label="Close navigation" onClick={()=>setMenu(false)}/>}
-    <div className="erp-main"><header className="erp-top"><button className="erp-mobile-trigger" onClick={()=>setMenu(true)} aria-label="Open navigation"><Menu/></button><div><span>Workspace</span><ChevronRight size={15}/><strong>{active[1]}</strong></div><Link to="/">View website <ArrowUpRight size={15}/></Link></header>
+    <div className="erp-main"><header className="erp-top"><button className="erp-mobile-trigger" onClick={()=>setMenu(true)} aria-label="Open navigation"><Menu/></button><div><span>Workspace</span><ChevronRight size={15}/><strong>{active[1]}</strong></div><div className="erp-top-actions"><GlobalSearch/><Link to="/">View website <ArrowUpRight size={15}/></Link></div></header>
       <div className="erp-content"><div className="erp-banner"><LockKeyhole size={18}/><span><strong>Frontend preview only.</strong> All initial records are fictional samples, not ACW business data. Changes are not saved and samples return on refresh. Do not enter private or financial information.</span><PreviewDataControls/></div>
         <div className="erp-heading"><div><span className="eyebrow">ACW WORKSPACE</span><h1>{active[1]}</h1><p>{moduleDescriptions[module]}</p></div></div>
-        {recordId ? <CustomerWorkspace key={recordId}/> : module==='dashboard' ? <Dashboard/> : module==='documents' ? <><ProjectFiles/><details className="pf-register"><summary>Advanced document register</summary><WorkspaceModule key={module} module={module}/></details></> : <WorkspaceModule key={module} module={module}/>}
+        {recordId ? <CustomerWorkspace key={recordId}/> : module==='dashboard' ? <Dashboard/> : module==='communications' ? <><CommunicationWorkspace/><WorkspaceModule key={`${module}:${location.key}`} module={module}/></> : module==='documents' ? <><ProjectFiles key={location.key}/><details className="pf-register"><summary>Advanced document register</summary><WorkspaceModule key={`${module}:${location.key}`} module={module}/></details></> : <WorkspaceModule key={`${module}:${location.key}`} module={module}/>}
       </div>
     </div>
   </div>;
