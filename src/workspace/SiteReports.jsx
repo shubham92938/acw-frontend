@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ClipboardList, Image as ImageIcon, Plus } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useWorkspace } from './Workspace';
 import './siteReports.css';
 import { previewCsv } from './export';
@@ -45,8 +45,8 @@ function ReportDetail({ report, project, customer, onBack, onEdit, onRemove }) {
 }
 export default function SiteReports() {
   const {records,upsert,remove} = useWorkspace();
-  const projects=records.projects || [];
-  const [mode,setMode]=useState('list'); const [selected,setSelected]=useState(null); const [projectId,setProjectId]=useState('all'); const [query,setQuery]=useState(''); const [notice,setNotice]=useState(''); const [page,setPage]=useState(1);
+  const projects=records.projects || []; const location=useLocation();
+  const [mode,setMode]=useState('list'); const [selected,setSelected]=useState(null); const [projectId,setProjectId]=useState(()=>projects.some(p=>p.id===location.state?.projectScope)?location.state.projectScope:'all'); const [query,setQuery]=useState(()=>location.state?.searchQuery||''); const [notice,setNotice]=useState(''); const [page,setPage]=useState(1);
   const reports=(records.dailyWork||[]).filter(item=>(projectId==='all'||item.projectId===projectId) && [item.name,item.date,item.category,projects.find(p=>p.id===item.projectId)?.name].some(v=>String(v||'').toLowerCase().includes(query.trim().toLowerCase()))).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
   const pages=Math.max(1,Math.ceil(reports.length/8)); const currentPage=Math.min(page,pages);
   const exportReports=()=>{ if(typeof URL.createObjectURL!=='function'){setNotice('Preview export is not supported in this browser.');return;} const csv=previewCsv(['Date','Project','Work completed','Supervisor','Workers','Category'],reports.map(r=>[r.date,projects.find(p=>p.id===r.projectId)?.name||'Unavailable project',r.name,r.supervisor,r.labourCount,r.category])); const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); const link=document.createElement('a'); link.href=url;link.download='acw-preview-daily-work.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice('Preview CSV prepared; it is not an official report.'); };

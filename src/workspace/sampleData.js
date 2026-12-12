@@ -14,8 +14,8 @@ export function createSampleRecords() {
       { id:'sample-project-2', name:'Sample Terrace House', customerId:'sample-customer-2', type:'Residential', location:'Example City', startDate:'2026-10-01', completionDate:'2027-09-30', status:'Design', description:'Illustrative design-stage project.' }
     ],
     stages: [
-      { id:'sample-stage-1', projectId:'sample-project-1', name:'Foundation', assignee:'Sample Supervisor', plannedDate:'2026-05-15', progress:'100', status:'Completed' },
-      { id:'sample-stage-2', projectId:'sample-project-1', name:'RCC structure', assignee:'Sample Supervisor', plannedDate:'2026-08-30', progress:'65', status:'In Progress' },
+      { id:'sample-stage-1', projectId:'sample-project-1', name:'Foundation', assignee:'Sample Supervisor', plannedStart:'2026-04-01', plannedDate:'2026-05-15', progress:'100', status:'Completed' },
+      { id:'sample-stage-2', projectId:'sample-project-1', name:'RCC structure', assignee:'Sample Supervisor', plannedStart:'2026-06-01', plannedDate:'2026-08-30', progress:'65', status:'In Progress' },
       { id:'sample-stage-3', projectId:'sample-project-2', name:'Design review', assignee:'Sample Designer', plannedDate:'2026-12-20', progress:'40', status:'In Progress' }
     ],
     tasks: [{ id:'sample-task-1', projectId:'sample-project-1', name:'Review site measurements', assignee:'Sample Supervisor', dueDate:'2026-12-20', status:'Open' }],
