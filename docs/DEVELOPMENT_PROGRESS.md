@@ -60,3 +60,38 @@ Replace the illustrative catalogue and projects with approved content when suppl
 - Added a one-project work-report composer with selectable sections, editable preview, copy action and an explicit, consent-gated WhatsApp handoff. Draft line items are labelled unverified, internal expenses are excluded from generated reports, and no message is sent or delivery recorded by the app.
 - Added unit and production-bundle jsdom tests covering customer/project filtering, absent records, material returns, draft scope, number validation, edited reports and handoff confirmation. UI filtering does not provide authorization; all records are fictional or temporary, and no confidential data should be entered.
 - Real-browser/device visual and accessibility QA, secure access and persistence, verified financial records and any automatic messaging remain unimplemented; this is still a frontend-only preview.
+
+## 2026-12-09 — public planning and enquiry improvement
+
+- Reviewed the provided enquiry and project gallery designs and a focused set of construction resources, including BIS homeowner guidance; see `RESEARCH_NOTES.md`. This was not a review of 1,000 websites or a full book review.
+- Added new local, explicitly conceptual hero and planning visuals, a simple planning section, and a more detailed enquiry covering plot versus built-up area, floors, room priorities, timeline, project and materials budgets, material quantities and optional files.
+- Added a copyable enquiry preview, not a submission. No backend, cost estimate, calculated structural/material quantities, file upload, real contact data or claimed delivery was introduced. Do not enter private data in this prototype.
+- Automated tests cover the enquiry summary and existing workflows. Real-browser responsive and accessibility checks remain outstanding.
+
+## 2026-12-09 — ERP dashboard and project overview pass
+
+- Re-examined the supplied dashboard, customer listing, project overview, project material planner and daily site report screens. Used their card, project table, stage snapshot and compact list patterns while retaining the requested customer-card flow and ACW branding.
+- Replaced the generic dashboard placeholders with record-derived project/customer/work/invoice counts, a project and stage table, quick navigation, daily work, open assignments and enquiry previews. The dashboard links projects to the matching customer workspace and validates the project scope.
+- Expanded each customer overview with per-project construction stage cards and project material plan / net supply / remaining quantities. No fabricated financial totals, chart values, claimed live updates or automatic messages were introduced.
+- Production build and 17 unit/jsdom tests pass, including dashboard navigation, correct customer/project scope, sample quantities and empty-state rendering. Real-browser visual, mobile and accessibility testing remain outstanding. This is a partial design implementation, not all 103 reference screens; the app is still frontend-only, unauthenticated and non-persistent.
+
+## 2026-12-09 — customer project files
+
+- Added a shared project file library in each customer's **Project files** tab and in the sidebar **Documents** workspace. Staff can choose a linked project, classify an image, drawing or quotation, select a JPG/PNG/PDF (5 MB limit; house images JPG/PNG), preview it and remove its temporary record after confirmation. The two views use the same document records; customer views filter by their linked projects.
+- Added clearly fictional sample house concepts for two projects, an illustrative non-construction floor-plan graphic and a sample quotation graphic. These are not actual projects, technical drawings or verified quotations. The earlier advanced document register remains available in Documents.
+- File selections stay in React memory only and disappear on refresh; samples return. No uploads, automatic delivery, private access, official estimates, or file-to-drawing/quotation record conversion exist. Work report sharing does not include these files. Do not use private records.
+- Production build and 19 tests pass, including file validation, project/customer filtering, shared sidebar records, deletion and existing functionality. Real-browser device, file-preview and accessibility QA remain outstanding.
+
+## 2026-12-09 — site reports, page-by-page pass
+
+- Inspected the supplied **Create Site Report** and **Site Report Details** screens and built a specialised Daily work / Site Reports page within the existing Site Operations navigation. The list includes search, project filtering, pagination and non-official CSV export; the mobile-responsive editor and detail view cover project, date, work category, supervisor, labour, materials, observations, next plan and optional photos.
+- Kept daily work in the existing project-linked records so customer site-work and work-report previews still include it; a detail link opens the corresponding scoped customer. Other Site Operations tabs remain available. Inputs are validated; JPG/PNG photos are limited to three at 5 MB each and stay in memory.
+- These are temporary previews, not real submitted or approved reports. The labour cost is unverified and no expenses or invoices are generated; descriptive delivery notes do not alter material supply. Photos are not included in customer message handoffs. No data or files persist and no backend, authentication, or automatic communication was added.
+- `npm test` passes the production build and 21 automated tests, including site-report validation, creation, editing, customer project linkage and removal. Real-browser visual, mobile, photo-preview and accessibility QA remain outstanding. Other ERP pages still require deeper reference-driven review; the complete design folder has not yet been implemented or visually checked screen-by-screen.
+
+## 2026-12-09 — house plans library, page-by-page pass
+
+- Inspected the supplied **House Plans Library** reference and reworked the All Drawings view into project-scoped cards with categories and counts, image or PDF placeholders, versions and clearly marked preview statuses. Search, pagination and CSV remain available, along with a retained sortable table view, floor-plan tab, approval notes, file viewer and review/revision interactions.
+- Added a project-scoped link from each customer's House designs section, and a fictional, explicitly non-technical floor-plan illustration. Selected JPG/PNG/PDF files remain in browser memory and are not automatically copied into the separate project file library. Drawing statuses are simulated, not actual approvals.
+- Kept revision family identity fixed once related revisions exist and prevent removal of an original while preview revisions depend on it. New revisions do not inherit the original file or illustrative image; an attachment can be removed from a draft preview.
+- Build and 23 automated tests pass, including category/project filters, card/table modes, attachment previews, scoped navigation and revision integrity. Real-browser visual, file, mobile and accessibility QA remain outstanding. Other ERP screens still need reference-driven page-by-page work.

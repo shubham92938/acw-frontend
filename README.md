@@ -20,3 +20,17 @@ This repository contains frontend code only. Enquiries are not sent or saved; th
 ## Customer workspaces and reports
 
 Open **Customers** in the workspace and select a customer card to explore their linked projects, drawings, material plans and deliveries, site work and draft documents. The project scope selector filters the view. Prepare a report for one project, choose the sections, edit and review its text, and optionally copy it or open a prefilled WhatsApp message after entering a recipient and confirming permission. You must send it yourself; files are not included and delivery cannot be confirmed. Draft charges are unverified and no balance or official total is calculated. Filtering is a user-interface convenience, **not authorization**; do not put real customer information into this preview.
+
+The public project enquiry can capture plot and built-up areas, floors, room priorities, timeline, project budget and material needs. Its copyable summary is a local preview only: nothing is saved or sent, files are not included, and no quotation or engineering quantities are calculated. Images are AI-generated concepts. See `docs/RESEARCH_NOTES.md` for the focused design and construction research and its limits.
+
+The ERP overview follows the supplied dashboard patterns using the current temporary records. Select a project in the dashboard to open its customer's workspace, including stage and material snapshots. These are not real-time project data or financial reporting.
+
+To try project attachments, open a customer and choose **Project files**, or use **Documents** in the sidebar. Select a project and add a JPG, PNG or PDF up to 5 MB (house images: JPG or PNG). Demo house images, a drawing and quotation are fictional. Files exist only in memory, are not private, are not uploaded or sent, and are lost on refresh. File records do not automatically become drawing versions or quotation drafts; reports do not include attachments.
+
+### Daily site report preview
+
+Under **Site Operations → Daily work**, create, review, edit, filter and remove project-linked daily site report previews. Optional JPG/PNG site photos (up to three, 5 MB each) are temporary and are not included in customer report messages. Work descriptions appear in the linked customer workspace and work-report preview. Labour cost is unverified; delivery notes do not change supply records. Nothing is submitted, approved or saved, and these screens must not be used for private data.
+
+### House plans library preview
+
+**House Designs → All drawings** offers project/category filters, card and table views, and project-linked version and review previews. Each customer's **House designs** tab links back to the scoped library. Attach JPG/PNG/PDF files (up to 5 MB) to drawing versions for this session; the sample plan is fictional and not suitable for construction. Drawing attachments are separate from the project file library and are not uploaded, approved or saved.
