@@ -5,6 +5,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, BookOpen, B
 import { services, erpModules } from './data';
 import { WorkspaceProvider, WorkspaceModule, PreviewDataControls, useWorkspace } from './workspace/Workspace';
 import { sampleGallery } from './sampleGallery';
+import CustomerWorkspace from './workspace/CustomerWorkspace';
 import './style.css';
 
 const nav = [['/','Home'],['/about','About'],['/services','Services'],['/projects','Projects'],['/designs','Designs'],['/materials','Materials'],['/contact','Contact']];
@@ -43,12 +44,12 @@ function NotFound(){return <section className="wrap not-found"><span className="
 const moduleDescriptions={dashboard:'A clear view of the work that keeps your projects moving.',enquiries:'Review and manage construction enquiries.',customers:'Keep customer details and project relationships organised.',projects:'Plan and follow construction work from start to handover.',designs:'Organise floor plans, drawings, versions and approvals.',materials:'Manage your catalogue, project plans and actual site supply.',site:'Coordinate daily work, visits, issues, delays and changes.',labour:'Organise workers, assignments and attendance.',estimates:'Prepare estimates and quotations for your projects.',expenses:'Review project expenses and approvals.',invoices:'Manage invoices and track their status.',payments:'Review payments, advances and customer ledgers.',communications:'Keep project conversations and communication history together.',team:'Organise team members, roles and permissions.',reports:'Explore project, material, labour and financial reports.',documents:'Keep project documents and drawings in one place.',notifications:'Review important project updates and reminders.',settings:'Configure your company and workspace preferences.'};
 const moduleIcons={dashboard:Grid2X2,enquiries:ClipboardCheck,customers:Users,projects:Building2,designs:PencilRuler,materials:Package,site:HardHat,labour:Users,estimates:FileText,expenses:FileText,invoices:FileText,payments:Layers3,communications:BookOpen,team:Users,reports:Grid2X2,documents:FileText,notifications:BadgeCheck,settings:Compass};
 function Erp(){
-  const { module = 'dashboard' } = useParams();
+  const { module = 'dashboard', recordId } = useParams();
   const [menu, setMenu] = useState(false);
   const { records } = useWorkspace();
   const active = erpModules.find(([id]) => id === module);
   useEffect(() => setMenu(false), [module]);
-  if (!active) return <div className="erp-unknown"><NotFound/></div>;
+  if (!active || (recordId && module !== 'customers')) return <div className="erp-unknown"><NotFound/></div>;
   const metrics = [
     ['Projects', (records.projects || []).length, '/erp/projects'],
     ['Customers', (records.customers || []).length, '/erp/customers'],
@@ -59,18 +60,18 @@ function Erp(){
     <aside className={'erp-sidebar '+(menu?'is-open':'')}>
       <div className="erp-logo"><Logo/><button className="erp-close" aria-label="Close navigation" onClick={()=>setMenu(false)}><X/></button></div>
       <div className="erp-tag">CONSTRUCTION WORKSPACE <span>PREVIEW</span></div>
-      <nav aria-label="Workspace navigation">{erpModules.map(([id,label])=>{const I=moduleIcons[id];return <NavLink key={id} to={id==='dashboard'?'/erp':'/erp/'+id} end className={({isActive})=>isActive?'selected':''}><I size={17}/>{label}</NavLink>})}</nav>
+      <nav aria-label="Workspace navigation">{erpModules.map(([id,label])=>{const I=moduleIcons[id];return <NavLink key={id} to={id==='dashboard'?'/erp':'/erp/'+id} end className={({isActive})=>isActive || (id === 'customers' && module === 'customers')?'selected':''}><I size={17}/>{label}</NavLink>})}</nav>
       <Link className="back-site" to="/"><ArrowLeft size={15}/> Back to website</Link>
     </aside>
     {menu&&<button className="erp-scrim" aria-label="Close navigation" onClick={()=>setMenu(false)}/>}
     <div className="erp-main"><header className="erp-top"><button className="erp-mobile-trigger" onClick={()=>setMenu(true)} aria-label="Open navigation"><Menu/></button><div><span>Workspace</span><ChevronRight size={15}/><strong>{active[1]}</strong></div><Link to="/">View website <ArrowUpRight size={15}/></Link></header>
       <div className="erp-content"><div className="erp-banner"><LockKeyhole size={18}/><span><strong>Frontend preview only.</strong> All initial records are fictional samples, not ACW business data. Changes are not saved and samples return on refresh. Do not enter private or financial information.</span><PreviewDataControls/></div>
         <div className="erp-heading"><div><span className="eyebrow">ACW WORKSPACE</span><h1>{active[1]}</h1><p>{moduleDescriptions[module]}</p></div></div>
-        {module==='dashboard' ? <><div className="erp-metrics">{metrics.map(([label,count,to])=><Link className="erp-card" to={to} key={label}><span>{label}</span><strong>{count}</strong><small>Temporary preview records</small></Link>)}</div><div className="erp-dashboard-grid"><div className="erp-panel"><div className="panel-heading"><div><h2>Projects & progress</h2><p>A place to follow work across your sites.</p></div><Link to="/erp/projects">View projects <ArrowRight size={14}/></Link></div><div className="erp-empty"><Building2 size={30}/><h3>{records.projects?.length ? `${records.projects.length} preview project${records.projects.length===1?'':'s'}` : 'No project data available'}</h3><p>Explore the projects workspace to add temporary records.</p></div></div><div className="erp-panel"><div className="panel-heading"><div><h2>Getting started</h2><p>Try the workspace without saving data.</p></div></div><div className="erp-empty"><ClipboardCheck size={30}/><h3>Build a preview workflow</h3><p>Add a customer, create a project, then explore stages, drawings and material plans.</p><Link className="ws-link" to="/erp/customers">Go to customers →</Link></div></div></div></> : <WorkspaceModule key={module} module={module}/>}
+        {recordId ? <CustomerWorkspace key={recordId}/> : module==='dashboard' ? <><div className="erp-metrics">{metrics.map(([label,count,to])=><Link className="erp-card" to={to} key={label}><span>{label}</span><strong>{count}</strong><small>Temporary preview records</small></Link>)}</div><div className="erp-dashboard-grid"><div className="erp-panel"><div className="panel-heading"><div><h2>Projects & progress</h2><p>A place to follow work across your sites.</p></div><Link to="/erp/projects">View projects <ArrowRight size={14}/></Link></div><div className="erp-empty"><Building2 size={30}/><h3>{records.projects?.length ? `${records.projects.length} preview project${records.projects.length===1?'':'s'}` : 'No project data available'}</h3><p>Explore the projects workspace to add temporary records.</p></div></div><div className="erp-panel"><div className="panel-heading"><div><h2>Getting started</h2><p>Try the workspace without saving data.</p></div></div><div className="erp-empty"><ClipboardCheck size={30}/><h3>Build a preview workflow</h3><p>Add a customer, create a project, then explore stages, drawings and material plans.</p><Link className="ws-link" to="/erp/customers">Go to customers →</Link></div></div></div></> : <WorkspaceModule key={module} module={module}/>}
       </div>
     </div>
   </div>;
 }
-function App(){return <BrowserRouter><WorkspaceProvider><ScrollTop/><Routes><Route path="/erp" element={<Erp/>}/><Route path="/erp/:module" element={<Erp/>}/><Route path="*" element={<Layout><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/services" element={<Services/>}/><Route path="/services/:slug" element={<ServiceDetail/>}/><Route path="/projects" element={<Collection type="projects"/>}/><Route path="/designs" element={<Collection type="designs"/>}/><Route path="/materials" element={<Collection type="materials"/>}/><Route path="/contact" element={<Contact/>}/><Route path="/quote" element={<Quote/>}/><Route path="*" element={<NotFound/>}/></Routes></Layout>}/></Routes></WorkspaceProvider></BrowserRouter>}
+function App(){return <BrowserRouter><WorkspaceProvider><ScrollTop/><Routes><Route path="/erp" element={<Erp/>}/><Route path="/erp/:module" element={<Erp/>}/><Route path="/erp/:module/:recordId" element={<Erp/>}/><Route path="*" element={<Layout><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/services" element={<Services/>}/><Route path="/services/:slug" element={<ServiceDetail/>}/><Route path="/projects" element={<Collection type="projects"/>}/><Route path="/designs" element={<Collection type="designs"/>}/><Route path="/materials" element={<Collection type="materials"/>}/><Route path="/contact" element={<Contact/>}/><Route path="/quote" element={<Quote/>}/><Route path="*" element={<NotFound/>}/></Routes></Layout>}/></Routes></WorkspaceProvider></BrowserRouter>}
 
 createRoot(document.getElementById('root')).render(<App/>);

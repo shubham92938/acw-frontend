@@ -53,3 +53,10 @@ This remains a frontend prototype: records disappear on refresh and are not prot
 
 ### Next task
 Replace the illustrative catalogue and projects with approved content when supplied, and continue real-browser QA and frontend workflow refinement. Authentication, persistence, real enquiry submission and authoritative financial operations remain outside this frontend-only preview.
+
+## 2026-12-09 — customer-centred workspace and reporting
+
+- Added searchable customer cards linking to customer-specific project workspaces. Project scope filters linked drawings, material plans and deliveries, construction stages, site updates and draft documents; the existing customer detail/edit flow remains available.
+- Added a one-project work-report composer with selectable sections, editable preview, copy action and an explicit, consent-gated WhatsApp handoff. Draft line items are labelled unverified, internal expenses are excluded from generated reports, and no message is sent or delivery recorded by the app.
+- Added unit and production-bundle jsdom tests covering customer/project filtering, absent records, material returns, draft scope, number validation, edited reports and handoff confirmation. UI filtering does not provide authorization; all records are fictional or temporary, and no confidential data should be entered.
+- Real-browser/device visual and accessibility QA, secure access and persistence, verified financial records and any automatic messaging remain unimplemented; this is still a frontend-only preview.

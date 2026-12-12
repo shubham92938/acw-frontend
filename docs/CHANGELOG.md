@@ -17,3 +17,7 @@
 ## 2026-12-09 — sample data
 - Added explicitly fictional, linked sample workspace records and filterable public gallery examples.
 - Added confirmation-protected session clear/restore controls and tests for sample relationships and material quantities.
+
+## 2026-12-09 — customer-centred preview
+- Added customer cards, scoped project workspaces and an editable report with optional, consent-gated manual WhatsApp handoff.
+- Added customer isolation, missing-data and handoff tests; no persistence, security or automatic sending was introduced.
